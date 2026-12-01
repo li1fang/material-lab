@@ -1,0 +1,280 @@
+{
+  "condition": "同一场地、103 球原录制、同一落点。每组的 exposed 是末帧 120 条射线首先击中后墙的数量；covered 是其中被石膏遮住的数量。directBackHits 指留缝组。",
+  "runs": [
+    {
+      "run": "20261202-045152-495-plaster",
+      "build": "build-20261202-045124-811",
+      "passed": true,
+      "firstTipTick": 2139,
+      "directBackHits": 21,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 6,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 98
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 10,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 323
+        }
+      ]
+    },
+    {
+      "run": "20261202-052115-337-plaster",
+      "build": "build-20261202-052020-914",
+      "passed": false,
+      "firstTipTick": 2239,
+      "directBackHits": 22,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 0,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 181
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 9,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324
+        }
+      ]
+    },
+    {
+      "run": "20261202-052530-726-plaster",
+      "build": "build-20261202-045124-811",
+      "passed": true,
+      "firstTipTick": 2230,
+      "directBackHits": 21,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 18,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 181
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 17,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324
+        }
+      ]
+    },
+    {
+      "run": "20261202-052552-792-plaster",
+      "build": "build-20261202-052020-914",
+      "passed": true,
+      "firstTipTick": 2390,
+      "directBackHits": 20,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 8,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 190
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 12,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324
+        }
+      ]
+    },
+    {
+      "run": "20261202-052614-188-plaster",
+      "build": "build-20261202-052020-914",
+      "passed": true,
+      "firstTipTick": 2233,
+      "directBackHits": 19,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 3,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 202
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 10,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 346
+        }
+      ]
+    },
+    {
+      "run": "20261202-052637-233-plaster",
+      "build": "build-20261202-045124-811",
+      "passed": true,
+      "firstTipTick": 2231,
+      "directBackHits": 18,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 2,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 181
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 9,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324
+        }
+      ]
+    },
+    {
+      "run": "20261202-052708-426-plaster",
+      "build": "build-20261202-052020-914",
+      "passed": true,
+      "firstTipTick": 2233,
+      "directBackHits": 18,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 7,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 190
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 11,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324
+        }
+      ]
+    },
+    {
+      "run": "20261202-052952-196-plaster",
+      "build": "build-20261202-045124-811",
+      "passed": true,
+      "firstTipTick": 2234,
+      "directBackHits": 19,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 1,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 189
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 11,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324
+        }
+      ]
+    },
+    {
+      "run": "20261202-053134-864-plaster",
+      "build": "build-20261202-045124-811",
+      "passed": true,
+      "firstTipTick": 2230,
+      "directBackHits": 21,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 3,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 181
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 7,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324
+        }
+      ]
+    },
+    {
+      "run": "20261202-053218-117-plaster",
+      "build": "build-20261202-045124-811",
+      "passed": true,
+      "firstTipTick": 2231,
+      "directBackHits": 19,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 1,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 181
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 8,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324
+        }
+      ]
+    },
+    {
+      "run": "20261202-053254-731-plaster",
+      "build": "build-20261202-045124-811",
+      "passed": true,
+      "firstTipTick": 2236,
+      "directBackHits": 19,
+      "firstFootReleaseTick": 1982,
+      "retained": true,
+      "coating": [
+        {
+          "name": "贴合双墙",
+          "exposed": 5,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 189
+        },
+        {
+          "name": "留缝双墙",
+          "exposed": 11,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324
+        }
+      ]
+    }
+  ]
+}

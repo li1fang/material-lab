@@ -1,0 +1,19 @@
+{
+  "schema": "material-lab.lighthouse-design.v1",
+  "units": "m",
+  "reference": "https://www.nps.gov/places/derby-light.htm",
+  "origin": [-2, 0, 14],
+  "masonry": {"width": 3.52, "height": 1.959, "thickness": 0.23},
+  "doorWidth": 1.50,
+  "windowWidth": 1.20,
+  "sillCourses": 3,
+  "lintelHeight": 0.25,
+  "shaftWidth": 3.46,
+  "shaftHeight": 2.24,
+  "shaftWallThickness": 0.24,
+  "beltHeight": 0.18,
+  "lanternDeckThickness": 0.16,
+  "lanternPanelWidth": 1.16,
+  "lanternHeight": 1.55,
+  "lanternSillClearance": 0.018
+}

@@ -1,0 +1,191 @@
+{
+  "build": "build-20261202-052020-914",
+  "gameplayAssembly": "6E321DB23E76517C3AC56FE9C3A9363BB641BA8A9E9B0EF87E624550A2CDA927",
+  "materialCases": [
+    {
+      "case": "material-suite",
+      "run": "20261202-053556-126-plaster",
+      "exit": 0
+    },
+    {
+      "case": "ornament-column-bare",
+      "run": "20261202-053610-706-plaster",
+      "exit": 0
+    },
+    {
+      "case": "ornament-column-coated",
+      "run": "20261202-053625-551-plaster",
+      "exit": 0
+    },
+    {
+      "case": "ornament-column-control",
+      "run": "20261202-053641-841-plaster",
+      "exit": 0
+    },
+    {
+      "case": "curve-rim",
+      "run": "20261202-053652-681-plaster",
+      "exit": 0
+    },
+    {
+      "case": "curve-local",
+      "run": "20261202-053708-233-plaster",
+      "exit": 0
+    },
+    {
+      "case": "curve-fall",
+      "run": "20261202-053719-708-plaster",
+      "exit": 0
+    },
+    {
+      "case": "glass-ball",
+      "run": "20261202-053730-126-plaster",
+      "exit": 0
+    },
+    {
+      "case": "glass-steel-release",
+      "run": "20261202-053741-479-plaster",
+      "exit": 0
+    },
+    {
+      "case": "foundation-load",
+      "run": "20261202-053752-195-plaster",
+      "exit": 0
+    },
+    {
+      "case": "foundation-control",
+      "run": "20261202-053809-546-plaster",
+      "exit": 0
+    },
+    {
+      "case": "foundation-intact",
+      "run": "20261202-053852-553-plaster",
+      "exit": 0
+    },
+    {
+      "case": "sheet-fall",
+      "run": "20261202-053917-548-plaster",
+      "exit": 0
+    },
+    {
+      "case": "sheet",
+      "run": "20261202-053929-136-plaster",
+      "exit": 0
+    },
+    {
+      "case": "tile-matrix",
+      "run": "20261202-053941-738-plaster",
+      "exit": 0
+    },
+    {
+      "case": "bare-matrix",
+      "run": "20261202-053951-644-plaster",
+      "exit": 0
+    },
+    {
+      "case": "reinforced-bearing",
+      "run": "20261202-054004-091-plaster",
+      "exit": 0
+    },
+    {
+      "case": "reinforced-bearing-control",
+      "run": "20261202-054015-251-plaster",
+      "exit": 0
+    },
+    {
+      "case": "live-bearing",
+      "run": "20261202-054047-328-plaster",
+      "exit": 0
+    },
+    {
+      "case": "live-bearing-control",
+      "run": "20261202-054231-917-plaster",
+      "exit": 0
+    },
+    {
+      "case": "bearing",
+      "run": "20261202-054245-699-plaster",
+      "exit": 0
+    },
+    {
+      "case": "coat",
+      "run": "20261202-054303-240-plaster",
+      "exit": 0
+    },
+    {
+      "case": "core",
+      "run": "20261202-054317-062-plaster",
+      "exit": 0
+    },
+    {
+      "case": "rotation",
+      "run": "20261202-054329-197-plaster",
+      "exit": 0
+    }
+  ],
+  "vehiclePlasterCases": [
+    {
+      "case": "vehicle-plaster-open-slow",
+      "run": "20261202-053045-076-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-open-fast",
+      "run": "20261202-053053-214-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-pure-slow",
+      "run": "20261202-053343-406-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-pure-fast",
+      "run": "20261202-053354-539-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-bare-slow",
+      "run": "20261202-053406-077-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-bare-fast",
+      "run": "20261202-053418-519-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-thin-slow",
+      "run": "20261202-053428-788-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-thin-fast",
+      "run": "20261202-053441-396-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-solid-slow",
+      "run": "20261202-053453-547-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-solid-fast",
+      "run": "20261202-053504-967-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-drag-slow",
+      "run": "20261202-053520-907-plaster",
+      "exit": 0
+    },
+    {
+      "case": "vehicle-plaster-drag-fast",
+      "run": "20261202-053540-864-plaster",
+      "exit": 0
+    }
+  ],
+  "glass": true,
+  "reinforced": true,
+  "materialSuite": true
+}

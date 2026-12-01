@@ -1,0 +1,245 @@
+{
+  "build": "build-20261202-052020-914",
+  "assembly": "6E321DB23E76517C3AC56FE9C3A9363BB641BA8A9E9B0EF87E624550A2CDA927",
+  "factory": {
+    "crawl": {
+      "exitBeat": 0,
+      "halfSecond": {
+        "noseForwardM": 0.074560165,
+        "meanMaterialForwardM": 0.012559631,
+        "maxMaterialForwardM": 0.03494644,
+        "maxMaterialDropM": -0.0,
+        "nearStopSeconds": 0.45999974,
+        "minRoadSpeedMps": 0.0
+      },
+      "maxPenetrationM": 0.0012261868,
+      "reverseM": 0.0
+    },
+    "fast": {
+      "exitBeat": 101,
+      "halfSecond": {
+        "noseForwardM": 0.57188416,
+        "meanMaterialForwardM": 0.3590895,
+        "maxMaterialForwardM": 0.54225445,
+        "maxMaterialDropM": 0.2402041,
+        "nearStopSeconds": 0.07999997,
+        "minRoadSpeedMps": 0.0
+      },
+      "maxPenetrationM": 0.000998266,
+      "reverseM": 0.0
+    },
+    "reverse": {
+      "exitBeat": 0,
+      "halfSecond": {
+        "noseForwardM": 0.3916912,
+        "meanMaterialForwardM": 0.35909367,
+        "maxMaterialForwardM": 0.54225445,
+        "maxMaterialDropM": 0.23999214,
+        "nearStopSeconds": 0.07999997,
+        "minRoadSpeedMps": -0.18844604
+      },
+      "maxPenetrationM": 0.000998266,
+      "reverseM": 0.68373394
+    },
+    "steel": {
+      "exitBeat": 331,
+      "halfSecond": {
+        "noseForwardM": 0.14677238,
+        "meanMaterialForwardM": 0.19045973,
+        "maxMaterialForwardM": 0.20853233,
+        "maxMaterialDropM": 0.064810425,
+        "nearStopSeconds": 0.11999996,
+        "minRoadSpeedMps": 0.0
+      },
+      "maxPenetrationM": 0.0009989869,
+      "reverseM": 0.0
+    }
+  },
+  "replays": {
+    "coated-one": {
+      "firstFootReleaseTick": 1982,
+      "firstBottomMoveTick": 1983,
+      "firstTipTick": 2234,
+      "firstDirectBackTick": 2533,
+      "coatings": [
+        {
+          "name": "砖与混凝土贴合",
+          "exposed": 2,
+          "covered": 0,
+          "directCuts": 10,
+          "adhesionCuts": 181,
+          "firstShot": 1,
+          "lastStep": 4807,
+          "thicknessM": 0.054,
+          "gapM": 0.0,
+          "measuredThicknessM": 0.054
+        },
+        {
+          "name": "砖与混凝土留缝",
+          "exposed": 11,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324,
+          "firstShot": 48,
+          "lastStep": 4807,
+          "thicknessM": 0.054,
+          "gapM": 0.3000002,
+          "measuredThicknessM": 0.054
+        }
+      ]
+    },
+    "coated-four": {
+      "firstFootReleaseTick": 1982,
+      "firstBottomMoveTick": 1983,
+      "firstTipTick": 2233,
+      "firstDirectBackTick": 2533,
+      "coatings": [
+        {
+          "name": "砖与混凝土贴合",
+          "exposed": 2,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 202,
+          "firstShot": 1,
+          "lastStep": 4807,
+          "thicknessM": 0.054,
+          "gapM": 0.0,
+          "measuredThicknessM": 0.054
+        },
+        {
+          "name": "砖与混凝土留缝",
+          "exposed": 12,
+          "covered": 0,
+          "directCuts": 9,
+          "adhesionCuts": 324,
+          "firstShot": 48,
+          "lastStep": 4807,
+          "thicknessM": 0.054,
+          "gapM": 0.3000002,
+          "measuredThicknessM": 0.054
+        }
+      ]
+    },
+    "bare-one": {
+      "firstFootReleaseTick": 1982,
+      "firstBottomMoveTick": 1983,
+      "firstTipTick": 2234,
+      "firstDirectBackTick": 2533
+    },
+    "bare-four": {
+      "firstFootReleaseTick": 1982,
+      "firstBottomMoveTick": 1983,
+      "firstTipTick": 2233,
+      "firstDirectBackTick": 2533
+    }
+  },
+  "packageTests": {
+    "reference": {
+      "passed": true,
+      "material": "material-lab/s-wall/seed27-r1",
+      "halves": 104,
+      "actualGapM": 0.3000002,
+      "actualSkinM": 0.05399996,
+      "frontShapes": 268,
+      "backShapes": 180
+    },
+    "modified": {
+      "passed": true,
+      "material": "material-lab/s-wall/seed27-r1",
+      "halves": 104,
+      "actualGapM": 0.40000057,
+      "actualSkinM": 0.04000002,
+      "frontShapes": 268,
+      "backShapes": 180
+    },
+    "without-plaster": {
+      "passed": true,
+      "material": "material-lab/s-wall/seed27-r1",
+      "halves": 104,
+      "actualGapM": 0.3000002,
+      "actualSkinM": 0.0,
+      "frontShapes": 268,
+      "backShapes": 180
+    },
+    "lighthouse": {
+      "openingClear": true,
+      "witnessSha256": "C2768C12B6E00EFF47C7FC6EDA91A8976F6D5CEE51EB8424295E30B10B13EBD7"
+    }
+  },
+  "sameSceneReview": {
+    "passed": true,
+    "build": "build-20261202-052020-914",
+    "scene": 1099511630775,
+    "balls": 103,
+    "flushM": 1.9073486e-06,
+    "gapM": 0.30000114,
+    "firstFootReleaseTick": 1982,
+    "firstTipTick": 2233,
+    "maxTippedConnected": 22,
+    "directBackHits": 18,
+    "coating": [
+      {
+        "name": "贴合双墙",
+        "exposed": 7,
+        "covered": 0,
+        "directCuts": 10,
+        "adhesionCuts": 190,
+        "firstShot": 1,
+        "lastStep": 4807,
+        "thicknessM": 0.054,
+        "gapM": 1.9073486e-06,
+        "measuredThicknessM": 0.054
+      },
+      {
+        "name": "留缝双墙",
+        "exposed": 11,
+        "covered": 0,
+        "directCuts": 9,
+        "adhesionCuts": 324,
+        "firstShot": 48,
+        "lastStep": 4807,
+        "thicknessM": 0.054,
+        "gapM": 0.30000114,
+        "measuredThicknessM": 0.054
+      }
+    ],
+    "retained": true,
+    "cube": {
+      "sizeM": [
+        2.000002,
+        2.0,
+        2.0
+      ],
+      "pieces": 64,
+      "inner": 18,
+      "nearZ": -0.80335677,
+      "farZ": 0.8444257,
+      "front": 5,
+      "side": 39,
+      "chips": 0.0014193504
+    }
+  },
+  "looseRods": {
+    "exitBeat": 331,
+    "maxBodies": 8,
+    "shapeCountLast": 23,
+    "activeLast": 0,
+    "unsupportedLast": 0,
+    "movingLast": 0,
+    "lateMax": 0.0
+  },
+  "plasterDrive": {
+    "slow": {
+      "totalQueuedMps": 0.45696914,
+      "peakSpeedDeficitMps": 0.07483949999999995,
+      "additionalExitSteps": 2
+    },
+    "fast": {
+      "totalQueuedMps": 0.096188724,
+      "peakSpeedDeficitMps": 0.03042239999999996,
+      "additionalExitSteps": 0
+    }
+  },
+  "suiteSha256": "D6D2C2D145D496D9B9DF2482B9CADB2C140020FDE5CF4B467FCEAD12E7D517D2",
+  "passed": true
+}

@@ -1,0 +1,57 @@
+{
+  "baseline": [
+    {
+      "build": "build-20261202-045124-811",
+      "assembly": "9A176ACFEDE4DE575B00DAEB2E2AFD51BB1A635DE31D702EA3A8A37850AF35F2",
+      "cutsPerBatch": 545,
+      "repetitions": 12,
+      "batchMedianMs": 29.20075,
+      "batchAllocatedBytes": 12337496,
+      "simulationP95Ms": 7.6014,
+      "cutAndMeshP95Ms": 18.8205
+    },
+    {
+      "build": "build-20261202-045124-811",
+      "assembly": "9A176ACFEDE4DE575B00DAEB2E2AFD51BB1A635DE31D702EA3A8A37850AF35F2",
+      "cutsPerBatch": 545,
+      "repetitions": 12,
+      "batchMedianMs": 29.4762,
+      "batchAllocatedBytes": 12337496,
+      "simulationP95Ms": 7.2044,
+      "cutAndMeshP95Ms": 17.9128
+    }
+  ],
+  "release": [
+    {
+      "build": "build-20261202-052020-914",
+      "assembly": "6E321DB23E76517C3AC56FE9C3A9363BB641BA8A9E9B0EF87E624550A2CDA927",
+      "cutsPerBatch": 545,
+      "repetitions": 12,
+      "batchMedianMs": 15.77125,
+      "batchAllocatedBytes": 5160504,
+      "simulationP95Ms": 6.1381,
+      "cutAndMeshP95Ms": 20.6326
+    },
+    {
+      "build": "build-20261202-052020-914",
+      "assembly": "6E321DB23E76517C3AC56FE9C3A9363BB641BA8A9E9B0EF87E624550A2CDA927",
+      "cutsPerBatch": 545,
+      "repetitions": 12,
+      "batchMedianMs": 16.075249999999997,
+      "batchAllocatedBytes": 5160504,
+      "simulationP95Ms": 6.4566,
+      "cutAndMeshP95Ms": 17.3323
+    }
+  ],
+  "geometrySHA256": [
+    "B5E1F8D11995A020CEF020C5C1E06225332EFE61E57D4ED023FCAD0286A000E1",
+    "AACAFDA3576D9D06122219B84EB16D23E62D9B970F0FD75AF9E6600038EA3252",
+    "719FDAD0348950D126412DF47872E7FC9E58D583A1CD339662E14A8DA5F05A04",
+    "BB813DC4732F1E412BEF5565252DF2D9B7E6A9C664C34159C1C30232DFF73266"
+  ],
+  "identicalCutEvents": 31,
+  "percentReduction": {
+    "batchMedianMs": 45.72570660199619,
+    "batchAllocatedBytes": 58.17219312573637
+  }
+}

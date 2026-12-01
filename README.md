@@ -1,5 +1,9 @@
 # Material Lab · 材料破坏工作台
 
+## Testground 1 · 首版
+
+在同一场地敲开带石膏的双墙，从另一侧敲一块实心素混凝土，再开车去碰砖墙和裸钢筋。回到原处，之前的损伤还在。[Windows 试玩与对应源码](https://github.com/li1fang/material-lab/releases/tag/testground-1-v1.0.0) · [操作、范围与重编方法](Testground1/README.md) · [无损优化实测](Testground1/performance.json)
+
 ## Six Chapters and Grandstand · v0.5.0
 
 **六关可以用鼠标玩到底。** 从木枝上选一个受力点，到瓷盘上选落球点和高度，再抓住布条撕到一半松手。第四关换上完整的双节猫猫车，看砖面在车头前先错台、留下压痕，再打开缺口。停车楼的十五块楼板是一道拆解谜题。最后一关可以亲手剥掉柱外砖，查看柱芯和相邻两跨的连接。

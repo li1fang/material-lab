@@ -1,0 +1,4 @@
+Source/*.cs -text
+Source/members.json -text
+Takes/*.json -text
+wall-pair.json -text

@@ -1,0 +1,8 @@
+{
+  "schema": "material-lab.wall-pair.v1",
+  "units": "m",
+  "front": "material-lab/s-wall/seed27-r1",
+  "back": "plain-concrete",
+  "gapM": 0.30,
+  "plasterThicknessM": 0.054
+}
