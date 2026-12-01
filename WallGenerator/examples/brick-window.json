@@ -1,0 +1,11 @@
+{
+  "schema": "material-lab.wall/v1",
+  "id": "brick-window",
+  "core": "s-brick",
+  "opening": {
+    "widthM": 1.2,
+    "centerM": 0.18,
+    "sillCourses": 3,
+    "lintelHeightM": 0.25
+  }
+}

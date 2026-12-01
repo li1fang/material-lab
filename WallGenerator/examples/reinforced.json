@@ -1,0 +1,11 @@
+{
+  "schema": "material-lab.wall/v1",
+  "id": "reinforced",
+  "core": "reinforced-concrete",
+  "sizeM": [
+    4,
+    2.3,
+    0.3
+  ],
+  "plasterM": 0.04
+}

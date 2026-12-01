@@ -1,5 +1,9 @@
 # Material Lab · 材料破坏工作台
 
+## 墙生成器
+
+用一份 JSON 配方生成 S 砖墙、素混凝土墙或钢筋混凝土墙。可以改门窗洞、窗台、过梁、石膏贴面和后墙间距。生成器在每次打开配方时查找当前已验收的 Testground 1 材料。人可以在 Windows 里亲手敲墙，AI 可以读取 JSON Schema 和实测回执。[入门与配方示例](WallGenerator/README.md) · [下载墙生成器](https://github.com/li1fang/material-lab/releases/tag/wall-generator-v0.1.0)
+
 ## Testground 1 · 首版
 
 在同一场地敲开带石膏的双墙，从另一侧敲一块实心素混凝土，再开车去碰砖墙和裸钢筋。回到原处，之前的损伤还在。[Windows 试玩与对应源码](https://github.com/li1fang/material-lab/releases/tag/testground-1-v1.0.0) · [操作、范围与重编方法](Testground1/README.md) · [无损优化实测](Testground1/performance.json)

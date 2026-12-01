@@ -1,0 +1,328 @@
+{
+  "platform": "Windows x64, Unity 7000.0.0a20",
+  "factoryBuild": "build-20261202-052020-914",
+  "factory": "6E321DB23E76517C3AC56FE9C3A9363BB641BA8A9E9B0EF87E624550A2CDA927",
+  "host": "D6940EC4826FBF49F53284FB95443EC30F9D037207A34437BC538C2786D5229F",
+  "shotPowers": [
+    1,
+    8,
+    8
+  ],
+  "cases": [
+    {
+      "recipe": {
+        "schema": "material-lab.wall/v1",
+        "id": "brick-window",
+        "core": "s-brick",
+        "opening": {
+          "widthM": 1.2,
+          "centerM": 0.18,
+          "sillCourses": 3,
+          "lintelHeightM": 0.25
+        }
+      },
+      "result": {
+        "passed": true,
+        "id": "brick-window",
+        "core": "s-brick",
+        "physicsSizeM": [
+          3.5200005,
+          1.959,
+          0.22999954
+        ],
+        "colliders": 242,
+        "concreteMaterial": false,
+        "brickMaterial": "material-lab/s-wall/seed27-r1",
+        "brickSelfWeight": true,
+        "rodEndpoints": 0,
+        "openingClear": true,
+        "clearWidthM": 1.1999998,
+        "hasPhysicalLintel": true,
+        "gapM": null,
+        "backShapes": null,
+        "plasterM": null,
+        "plasterBondGapM": null,
+        "plasterCuts": null,
+        "ballHits": 3
+      }
+    },
+    {
+      "recipe": {
+        "schema": "material-lab.wall/v1",
+        "id": "door",
+        "core": "s-brick",
+        "opening": {
+          "widthM": 1.05,
+          "centerM": -0.2,
+          "sillCourses": 0,
+          "lintelHeightM": 0.2
+        }
+      },
+      "result": {
+        "passed": true,
+        "id": "door",
+        "core": "s-brick",
+        "physicsSizeM": [
+          3.5200005,
+          1.959,
+          0.22999954
+        ],
+        "colliders": 228,
+        "concreteMaterial": false,
+        "brickMaterial": "material-lab/s-wall/seed27-r1",
+        "brickSelfWeight": true,
+        "rodEndpoints": 0,
+        "openingClear": true,
+        "clearWidthM": 1.0500002,
+        "hasPhysicalLintel": true,
+        "gapM": null,
+        "backShapes": null,
+        "plasterM": null,
+        "plasterBondGapM": null,
+        "plasterCuts": null,
+        "ballHits": 3
+      }
+    },
+    {
+      "recipe": {
+        "schema": "material-lab.wall/v1",
+        "id": "plastered-pair",
+        "core": "s-brick",
+        "plasterM": 0.054,
+        "backing": {
+          "gapM": 0.3
+        }
+      },
+      "result": {
+        "passed": true,
+        "id": "plastered-pair",
+        "core": "s-brick",
+        "physicsSizeM": [
+          3.5200005,
+          1.959,
+          0.22999954
+        ],
+        "colliders": 268,
+        "concreteMaterial": false,
+        "brickMaterial": "material-lab/s-wall/seed27-r1",
+        "brickSelfWeight": true,
+        "rodEndpoints": 0,
+        "openingClear": true,
+        "clearWidthM": null,
+        "hasPhysicalLintel": false,
+        "gapM": 0.30000114,
+        "backShapes": 180,
+        "plasterM": 0.054,
+        "plasterBondGapM": 0.0,
+        "plasterCuts": 3,
+        "ballHits": 3
+      }
+    },
+    {
+      "recipe": {
+        "schema": "material-lab.wall/v1",
+        "id": "flush",
+        "core": "s-brick",
+        "backing": {
+          "gapM": 0
+        }
+      },
+      "result": {
+        "passed": true,
+        "id": "flush",
+        "core": "s-brick",
+        "physicsSizeM": [
+          3.5200005,
+          1.959,
+          0.22999954
+        ],
+        "colliders": 268,
+        "concreteMaterial": false,
+        "brickMaterial": "material-lab/s-wall/seed27-r1",
+        "brickSelfWeight": true,
+        "rodEndpoints": 0,
+        "openingClear": true,
+        "clearWidthM": null,
+        "hasPhysicalLintel": false,
+        "gapM": 1.9073486e-06,
+        "backShapes": 180,
+        "plasterM": null,
+        "plasterBondGapM": null,
+        "plasterCuts": null,
+        "ballHits": 3
+      }
+    },
+    {
+      "recipe": {
+        "schema": "material-lab.wall/v1",
+        "id": "bare-brick",
+        "core": "s-brick"
+      },
+      "result": {
+        "passed": true,
+        "id": "bare-brick",
+        "core": "s-brick",
+        "physicsSizeM": [
+          3.5200005,
+          1.959,
+          0.22999954
+        ],
+        "colliders": 268,
+        "concreteMaterial": false,
+        "brickMaterial": "material-lab/s-wall/seed27-r1",
+        "brickSelfWeight": true,
+        "rodEndpoints": 0,
+        "openingClear": true,
+        "clearWidthM": null,
+        "hasPhysicalLintel": false,
+        "gapM": null,
+        "backShapes": null,
+        "plasterM": null,
+        "plasterBondGapM": null,
+        "plasterCuts": null,
+        "ballHits": 3
+      }
+    },
+    {
+      "recipe": {
+        "schema": "material-lab.wall/v1",
+        "id": "plain",
+        "core": "concrete",
+        "sizeM": [
+          3.2,
+          2.4,
+          0.4
+        ],
+        "plasterM": 0.08
+      },
+      "result": {
+        "passed": true,
+        "id": "plain",
+        "core": "concrete",
+        "physicsSizeM": [
+          3.2000008,
+          2.4,
+          0.40000153
+        ],
+        "colliders": 185,
+        "concreteMaterial": true,
+        "brickMaterial": null,
+        "brickSelfWeight": false,
+        "rodEndpoints": 0,
+        "openingClear": true,
+        "clearWidthM": null,
+        "hasPhysicalLintel": false,
+        "gapM": null,
+        "backShapes": null,
+        "plasterM": 0.08,
+        "plasterBondGapM": -1.9073486e-06,
+        "plasterCuts": 2,
+        "ballHits": 3
+      }
+    },
+    {
+      "recipe": {
+        "schema": "material-lab.wall/v1",
+        "id": "reinforced",
+        "core": "reinforced-concrete",
+        "sizeM": [
+          4,
+          2.3,
+          0.3
+        ],
+        "plasterM": 0.04
+      },
+      "result": {
+        "passed": true,
+        "id": "reinforced",
+        "core": "reinforced-concrete",
+        "physicsSizeM": [
+          4.0,
+          2.3000002,
+          0.29999924
+        ],
+        "colliders": 185,
+        "concreteMaterial": true,
+        "brickMaterial": null,
+        "brickSelfWeight": false,
+        "rodEndpoints": 576,
+        "openingClear": true,
+        "clearWidthM": null,
+        "hasPhysicalLintel": false,
+        "gapM": null,
+        "backShapes": null,
+        "plasterM": 0.04,
+        "plasterBondGapM": 1.9073486e-06,
+        "plasterCuts": 2,
+        "ballHits": 3
+      }
+    },
+    {
+      "recipe": {
+        "schema": "material-lab.wall/v1",
+        "id": "bare-rc",
+        "core": "reinforced-concrete"
+      },
+      "result": {
+        "passed": true,
+        "id": "bare-rc",
+        "core": "reinforced-concrete",
+        "physicsSizeM": [
+          3.5200005,
+          1.9590001,
+          0.23015213
+        ],
+        "colliders": 185,
+        "concreteMaterial": true,
+        "brickMaterial": null,
+        "brickSelfWeight": false,
+        "rodEndpoints": 576,
+        "openingClear": true,
+        "clearWidthM": null,
+        "hasPhysicalLintel": false,
+        "gapM": null,
+        "backShapes": null,
+        "plasterM": null,
+        "plasterBondGapM": null,
+        "plasterCuts": null,
+        "ballHits": 3
+      }
+    }
+  ],
+  "materialRefresh": {
+    "generatedAgainst": "build-20261202-045124-811",
+    "verifiedWith": "build-20261202-052020-914",
+    "accepted": true,
+    "invalidChannelRejected": "Testground 1 current build is unqualified",
+    "measurement": {
+      "passed": true,
+      "id": "plastered-pair",
+      "core": "s-brick",
+      "physicsSizeM": [
+        3.5200005,
+        1.959,
+        0.22999954
+      ],
+      "colliders": 268,
+      "concreteMaterial": false,
+      "brickMaterial": "material-lab/s-wall/seed27-r1",
+      "brickSelfWeight": true,
+      "rodEndpoints": 0,
+      "openingClear": true,
+      "clearWidthM": null,
+      "hasPhysicalLintel": false,
+      "gapM": 0.30000114,
+      "backShapes": 180,
+      "plasterM": 0.054,
+      "plasterBondGapM": 0.0,
+      "plasterCuts": 3,
+      "ballHits": 3
+    }
+  },
+  "recipeGeneration": {
+    "runs": 20,
+    "medianMs": 379.5,
+    "outputBytes": 529,
+    "scope": "local qualified factory, fresh CLI process per recipe, no Unity startup or network"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "material-lab.wall/v1",
+  "id": "plastered-pair",
+  "core": "s-brick",
+  "plasterM": 0.054,
+  "backing": {
+    "gapM": 0.3
+  }
+}
