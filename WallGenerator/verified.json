@@ -2,7 +2,7 @@
   "platform": "Windows x64, Unity 7000.0.0a20",
   "factoryBuild": "build-20261202-052020-914",
   "factory": "6E321DB23E76517C3AC56FE9C3A9363BB641BA8A9E9B0EF87E624550A2CDA927",
-  "host": "D6940EC4826FBF49F53284FB95443EC30F9D037207A34437BC538C2786D5229F",
+  "host": "A2F63FF0D7DE6C41CA7A395DF4ED7C588164C87AEF950187D44968D6F4E7B9B9",
   "shotPowers": [
     1,
     8,
@@ -318,11 +318,5 @@
       "plasterCuts": 3,
       "ballHits": 3
     }
-  },
-  "recipeGeneration": {
-    "runs": 20,
-    "medianMs": 379.5,
-    "outputBytes": 529,
-    "scope": "local qualified factory, fresh CLI process per recipe, no Unity startup or network"
   }
 }

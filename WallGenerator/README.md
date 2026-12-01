@@ -4,7 +4,7 @@
 
 ## 打开第一面墙
 
-安装 Python 3.11 或更新版本，下载并解压 [Windows 工具包](https://github.com/li1fang/material-lab/releases/tag/wall-generator-v0.1.0)。双击 `WallGenerator/Open-Example.cmd`。首次试玩会下载并缓存官方材料场，当前正式版带配套运行程序集，无需安装 Unity 编辑器。起点在一面偏心开窗、有窗台和混凝土过梁的 S 墙前。WASD 移动，按住右键转向，滚轮调力度，左键敲击。
+安装 Python 3.11 或更新版本，下载并解压 [Windows 工具包](https://github.com/li1fang/material-lab/releases/tag/wall-generator-v0.2.0)。双击 `WallGenerator/Open-Example.cmd`。首次试玩会下载并缓存官方材料场，当前正式版带配套运行程序集，无需安装 Unity 编辑器。起点在一面偏心开窗、有窗台和混凝土过梁的 S 墙前。WASD 移动，按住右键转向，滚轮调力度，左键敲击。
 
 也可以从下面三份配方开始。运行命令前进入 `WallGenerator` 目录。
 
@@ -13,6 +13,27 @@
 | [开窗 S 墙](examples/brick-window.json) | 把洞口偏移量改为负值，观察洞口移到另一侧。把窗台层数改成 0，得到一直开到地面的门洞。 |
 | [石膏砖墙与后墙](examples/plastered-pair.json) | 敲前墙底排，观察贴面和后面的混凝土。将留缝从 0.30 改成 0，可以试贴合双墙。 |
 | [带石膏的钢筋混凝土墙](examples/reinforced.json) | 改墙的长、高、厚，从正面和侧面敲同一处。改用素混凝土可以比较钢筋的牵连作用。 |
+
+## 在同一个场景摆墙
+
+单独造一面栅栏可以从 [三米花园栅栏](examples/garden-fence.json) 开始，最短配方只需 schema、id 和 core。
+
+复制 [西侧铁栅栏](examples/west-fence.json)，把第一件的 core 改成 bare-steel 或 s-brick，再运行 verify，可以对照同一角色在完好墙前停住、打开缺口后走过的距离。场内第二面栅栏的上横杆在 1.60 米处。两个对象各用自己的材料实例，可以转向、平行摆放或组成转角。[两面独立钢筋示例](examples/two-planes.json) 展示了相差 90° 的两面网。testPassage 可选，启用后验收会破坏第一面墙并让角色尝试穿越。
+
+每件用 at 指定局部底边中心 [X,Y,Z]，yaw 为绕 Y 轴旋转的角度。铁栅栏与裸钢筋网默认调用各自的原厂杆位，也可指定 columns（竖杆沿宽度的坐标）、rails（横杆离底面的高度）及 heightM。等间距可改填 widthM 和 spacingM。每面网独立，当前钢筋地脚需要真实永久地面。可移动支座和悬挂网另行验证。
+
+[带角柱的 L 形样段](examples/corner.json) 给出方柱、等厚墙，以及由 sections 定义的两段不同厚度的混凝土。每段写 [长度,厚度]，align 可选 front、back 或 center，分别按局部负 Z 面、正 Z 面或中心线对齐。角柱与相邻各段都是可单独破坏的材料实例。当前未定义接缝传力。
+
+从 WallGenerator 目录执行：
+
+    python wallgen.py lock examples/west-fence.json -o match.json
+    python wallgen.py verify match.json
+    python wallgen.py play match.json
+    python wallgen.py play examples/corner.json
+
+普通配方仍跟随 current。本局锁保存材料包摘要、适配代码摘要、构件 ID、位姿、分段尺寸和自定义杆位。默认杆位由锁定材料提供，验收回执读出真实杆位。重开原锁只接受对应原材料和适配器。公开通道的锁可以按原下载地址取回材料；使用本地材料场锁的设备需要保有同一构建的原包。锁用于重现开局；受击历史须另存输入。
+
+小院等外部 Unity 场景，可和同版材料程序集一起编译 WallLayout.cs。用 lock 命令生成输入，校验后遍历 expanded，逐件调用 WallLayout.Mount(part,parent,origin,rotation,layer,shader)，保留返回的 ConcreteWallRuntime。按 id 建索引并将实例登记到场景原有受击与模拟步进表。自定义横杆选取使用 provider.py 构建时接入的 HasRail 钩子。渲染与物理读真实构件，角色通行取实际胶囊移动结果。[布局实测](layout-verified.json)
 
 ## 给 AI 的入口
 
@@ -42,7 +63,7 @@ python wallgen.py play my-wall.json
 | `plasterM` | 实墙正面的粘结石膏厚度，省略或 0 为裸墙，贴面可选 0.025–0.08。洞口配方目前使用裸砖，避免连续贴面遮住开口。 |
 | `backing.gapM` | S 墙后方另装完整素混凝土，按两个实际碰撞面的距离布置，范围 0–0.50。前墙开口与后墙独立。 |
 
-当前覆盖单个标准砖段和前后双墙。配方描述墙体成品，输出可直接交回 Material Lab 播放与验收。大型砖砌组合和整栋建筑另有各自的设计与验收范围。
+单墙配方支持标准砖段和前后双墙。布局配方可把多个独立标准段放在同一场景。配方描述墙体成品，输出可直接交回 Material Lab 播放与验收。大型砖砌组合和整栋建筑另有各自的设计与验收范围。
 
 ## 材料如何跟随 Testground 1
 

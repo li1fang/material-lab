@@ -10,7 +10,9 @@ import sys
 import tempfile
 import uuid
 
-from provider import HERE, host, resolve
+from provider import HERE, host, resolve, adapter_id, get_kit
+from layout import expand, layout_schema, SCENE, LOCK, STEEL
+import hashlib
 
 
 def number(low,high):
@@ -84,9 +86,26 @@ def check(value, rule, path):
             fail("out of supported range")
 
 
+def as_layout(wall):
+    if wall["schema"] == SCENE:
+        return wall
+    if wall.get("core") in STEEL:
+        part = {key:value for key,value in wall.items() if key!="schema"}
+        return {"schema":SCENE,"id":wall["id"],"parts":[part]}
+    return None
+
+
+def resolved_parts(wall):
+    layout = as_layout(wall)
+    return None if layout is None else expand(layout)
+
+
 def validate(wall):
     if not isinstance(wall,dict):
         raise ValueError("wall: expected an object")
+    if wall.get("schema")==SCENE or (wall.get("schema")==schema_id and wall.get("core") in STEEL):
+        resolved_parts(wall)
+        return wall
     if wall.get("core")=="s-brick":
         variant=variants[1 if "opening" in wall else 0]
     else:
@@ -121,35 +140,69 @@ def write(path,obj):
     os.replace(f.name,path)
 
 
+def fingerprint(payload):
+    return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(",",":"),allow_nan=False).encode()).hexdigest()
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="command",required=True)
     sub.add_parser("schema")
-    for command in ("catalog","generate","validate","verify","play"):
+    for command in ("lock","catalog","generate","validate","verify","play"):
         p=sub.add_parser(command)
         if command!="validate":
             p.add_argument("--channel",default=os.getenv("MATERIAL_LAB_CHANNEL"),help="Local Testground 1 current certificate; default is the public stable channel")
         if command!="catalog":
             p.add_argument("input",help="JSON path, or - for stdin")
-        if command=="generate":
+        if command in ("generate","lock"):
             p.add_argument("-o","--output",type=Path,required=True)
         if command in ("verify","play"):
             p.add_argument("--cache",default=os.getenv("MATERIAL_LAB_WALL_CACHE"),type=Path)
     a=parser.parse_args()
     if a.command=="schema":
-        return schema
+        group=layout_schema()
+        props=group["properties"]["parts"]["items"]["properties"]
+        steel=fields(dict(common,core={"enum":list(STEEL)},**{k:props[k] for k in ("at","yaw","columns","rails","heightM","widthM","spacingM")}),required)
+        return dict(schema,oneOf=[*variants,steel,group])
+    pinned=None
     if a.command!="catalog":
         raw=sys.stdin.read() if a.input=="-" else Path(a.input).read_text(encoding="utf-8-sig")
         data=json.loads(raw,object_pairs_hook=unique)
+        if isinstance(data,dict) and data.get("schema")==LOCK:
+            pinned=data["pinned"]
+            payload={k:data[k] for k in ("wall","expanded","pinned")}
+            if data.get("digest")!=fingerprint(payload) or pinned["adapter"]!=adapter_id():
+                raise ValueError("Lock checksum or generator adapter differs")
+            if data["expanded"]!=resolved_parts(data["wall"]):
+                raise ValueError("Rod positions or placements differ from the saved lock")
+            data=data["wall"]
         if isinstance(data,dict) and data.get("schema")=="material-lab.wall-instance/v1":
             data=data.get("wall")
         wall=validate(data)
         if a.command=="validate":
             return {"valid":True,"id":wall["id"]}
-    ref,local=resolve(a.channel)
+    if pinned:
+        ref=pinned["material"]
+        if not isinstance(ref,dict) or not re.fullmatch(r"[a-f0-9]{64}",str(ref.get("archiveSHA256",""))):
+            raise ValueError("Invalid material archive digest")
+        local=None
+        if "build" in ref:
+            build=ref["build"]
+            if not re.fullmatch(r"build-[0-9-]+",build): raise ValueError("Invalid factory build")
+            roots=[Path(a.channel).resolve().parents[2]] if a.channel else [p/"artifacts" for p in (Path.cwd(),*Path.cwd().parents)]
+            local=next((p/"material-generation-kit"/build/"kit" for p in roots if (p/"material-generation-kit"/build/"kit/kit.json").is_file()),None)
+            if local is None: raise ValueError("Original local material kit required for this match")
+        elif not ref.get("url","").startswith("https://github.com/li1fang/material-lab/releases/download/"):
+            raise ValueError("Unrecognized release URL")
+    else:
+        ref,local=resolve(a.channel)
+    if a.command=="lock":
+        payload=dict(wall=wall,expanded=resolved_parts(wall),pinned=dict(material=ref,adapter=adapter_id()))
+        write(a.output,dict(schema=LOCK,**payload,digest=fingerprint(payload)))
+        return {"lock":str(a.output),"digest":fingerprint(payload),"material":ref}
     if a.command=="catalog":
-        return {"materialSource":"testground-1/current","resolved":ref,"unit":"m","cores":["s-brick","concrete","reinforced-concrete"],
-                "options":["S door or sill opening","plain concrete backing","bonded front plaster","concrete dimensions"],
+        return {"materialSource":"testground-1/current","resolved":ref,"unit":"m","cores":["s-brick","concrete","reinforced-concrete",*STEEL],
+                "layoutSchema":SCENE,"layoutMaterials":["bare-steel","fence","s-brick","concrete","reinforced-concrete","corner-post"],"options":["S door or sill opening","plain concrete backing","bonded front plaster","concrete dimensions"],
                 "examples":examples}
     if a.command=="generate":
         product={"schema":"material-lab.wall-instance/v1","materialSource":"testground-1/current","generatedAgainst":ref,"wall":wall}
@@ -162,7 +215,8 @@ def main():
     player,meta,lock=host(ref,local,cache)
     run=cache/"runs"/uuid.uuid4().hex
     design=run/"wall.json"
-    write(design,wall)
+    layout=as_layout(wall)
+    write(design, dict(layout,expanded=expand(layout)) if layout else wall)
     result=subprocess.run(["powershell.exe","-NoProfile","-ExecutionPolicy","Bypass","-File",str(HERE/"Play.ps1"),
                            "-HostDir",str(player),"-Recipe",str(design),"-Build",meta["build"],"-Mode",a.command],
                           capture_output=True,text=True,encoding="utf-8",errors="replace")

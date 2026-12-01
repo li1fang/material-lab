@@ -1,0 +1,1 @@
+{"schema":"material-lab.wall-layout/v1","id":"two-planes","parts":[{"id":"front-grid","core":"bare-steel","at":[0,0,0],"columns":[-1.5,-0.75,0,0.75,1.5],"rails":[0.45,0.95,1.6]},{"id":"return-grid","core":"bare-steel","at":[1.54,0,1.55],"yaw":90,"columns":[-1.5,-0.75,0,0.75,1.5],"rails":[0.45,0.95,1.6]}]}

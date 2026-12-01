@@ -15,6 +15,7 @@ namespace DormPlay
             string file=GetHouseArg(args,"--generated-wall");
             if(file==null)return;
             var design=JObject.Parse(File.ReadAllText(file));
+            if ((string)design["schema"] == "material-lab.wall-layout/v1") { MountLayout(design,args); return; }
             string id=(string)design["id"],core=(string)design["core"];
             bool brick=core=="s-brick",reinforced=core=="reinforced-concrete";
             HouseRequire((string)design["schema"]=="material-lab.wall/v1" &&

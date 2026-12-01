@@ -1,0 +1,50 @@
+{
+  "schema": "material-lab.wall-layout/v1",
+  "id": "corner",
+  "parts": [
+    {
+      "id": "corner",
+      "core": "corner-post",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "west",
+      "core": "concrete",
+      "at": [
+        -1.7,
+        0,
+        0
+      ],
+      "sizeM": [
+        3,
+        2,
+        0.2
+      ]
+    },
+    {
+      "id": "north",
+      "core": "concrete",
+      "at": [
+        -0.2,
+        0,
+        1.7
+      ],
+      "yaw": -90,
+      "sections": [
+        [
+          2,
+          0.2
+        ],
+        [
+          1,
+          0.35
+        ]
+      ],
+      "align": "back"
+    }
+  ]
+}

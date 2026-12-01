@@ -121,7 +121,20 @@ def build_host(kit, destination, editor):
         if content.count(anchor)!=1 or "MountRequestedWall(" in content:
             raise ValueError("Factory scene entry changed; update the wall host adapter")
         hook.write_text(content.replace(anchor,"MountFactoryCloseout();MountRequestedWall(args);EnableVehiclePlasterContacts();"),encoding="utf-8")
-        shutil.copyfile(HERE/"GeneratedWall.cs",stage/"Source/GeneratedWall.cs")
+        for name in ("GeneratedWall.cs","WallLayout.cs"):
+            shutil.copyfile(HERE/name,stage/"Source"/name)
+        steel_file=stage/"Source/SpecimenFixtures.cs"
+        steel_source=steel_file.read_text(encoding="utf-8-sig")
+        legacy="(!fence||y[j]==.51f||y[j]==1.54f)"
+        if steel_source.count(legacy)!=1:
+            raise ValueError("Steel layout integration point changed")
+        steel_file.write_text(steel_source.replace(legacy,"WallLayout.HasRail(layout, y[j], "+legacy+")"),encoding="utf-8")
+        routing=stage/"Source/GroundLab.cs"
+        source=routing.read_text(encoding="utf-8-sig")
+        old="if(TryLighthouseFrameContact(collider,point,out hit))return true;"
+        if source.count(old)!=1:
+            raise ValueError("Steel material contact resolver changed")
+        routing.write_text(source.replace(old,old+"\n            var owner=collider.GetComponentInParent<ConcreteWallRuntime>();\n            if(owner && owner.Wall.MaterialFill==Specimen.Fill.Steel && owner.Wall.TryContactStrand(collider,point,out hit))return true;"),encoding="utf-8")
         built = Path(tmp)/"host"
         # The upstream script renames its temporary directory while Windows may
         # still be scanning the DLL. Copy into our private staging area instead.
@@ -133,7 +146,7 @@ def build_host(kit, destination, editor):
             command += ["--editor",editor]
         result=subprocess.run(command,capture_output=True,text=True,errors="replace")
         if result.returncode:
-            raise ValueError("Wall host compilation failed: "+(result.stdout+result.stderr)[-3500:])
+            raise ValueError("Wall host compilation failed: "+" ".join(line for line in result.stdout.splitlines() if "error CS" in line)+result.stderr[-1000:])
         meta=read(built/"kit.json")
         (built/"wall-host.json").write_text(json.dumps({"factory":read(kit/"kit.json")["assembly"],"host":meta["assembly"]}),encoding="utf-8")
         publish_dir(built,destination)
@@ -176,6 +189,6 @@ def host(ref, local, cache):
 
 def adapter_id():
     h=hashlib.sha256()
-    for source in (HERE/"GeneratedWall.cs",Path(__file__),FACTORY/"rebuild.py",FACTORY/"compile-options.json"):
+    for source in (HERE/"GeneratedWall.cs",HERE/"WallLayout.cs",Path(__file__),FACTORY/"rebuild.py",FACTORY/"compile-options.json"):
         h.update(hashlib.sha256(source.read_text(encoding="utf-8-sig").encode()).digest())
     return h.hexdigest()

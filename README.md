@@ -2,7 +2,7 @@
 
 ## 墙生成器
 
-用一份 JSON 配方生成 S 砖墙、素混凝土墙或钢筋混凝土墙。可以改门窗洞、窗台、过梁、石膏贴面和后墙间距。生成器在每次打开配方时查找当前已验收的 Testground 1 材料。人可以在 Windows 里亲手敲墙，AI 可以读取 JSON Schema 和实测回执。[入门与配方示例](WallGenerator/README.md) · [下载墙生成器](https://github.com/li1fang/material-lab/releases/tag/wall-generator-v0.1.0)
+用一份 JSON 配方生成 S 砖墙、素混凝土墙或钢筋混凝土墙。可以改门窗洞、窗台、过梁、石膏贴面和后墙间距。生成器在每次打开配方时查找当前已验收的 Testground 1 材料。人可以在 Windows 里亲手敲墙，AI 可以读取 JSON Schema 和实测回执。[入门与配方示例](WallGenerator/README.md) · [下载墙生成器](https://github.com/li1fang/material-lab/releases/tag/wall-generator-v0.2.0)
 
 ## Testground 1 · 首版
 

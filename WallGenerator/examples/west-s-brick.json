@@ -1,0 +1,29 @@
+{
+  "schema": "material-lab.wall-layout/v1",
+  "id": "west-s-brick",
+  "parts": [
+    {
+      "id": "west",
+      "core": "s-brick",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "neighbour",
+      "core": "fence",
+      "at": [
+        4,
+        0,
+        0
+      ],
+      "rails": [
+        0.45,
+        1.6
+      ]
+    }
+  ],
+  "testPassage": true
+}
