@@ -1,0 +1,15 @@
+{
+  "schema": "material-lab.house-facade.v1",
+  "units": "m",
+  "frontZ": 0.275,
+  "backZ": 4.025,
+  "bayWidth": 3.52,
+  "sideX": 4.11,
+  "wallDepth": 0.23,
+  "wallHeight": 1.959,
+  "roofBottom": 2.42,
+  "window": {"center": 0.48, "width": 1.20, "sillCourses": 3},
+  "door": {"center": 0.19, "width": 1.50, "sillCourses": 0},
+  "sillProjection": 0.105
+}
+

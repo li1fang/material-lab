@@ -1,0 +1,4 @@
+{
+  "schema": "playground.houses.v1", "site": "courtyard-m1", "template": "material-testground-house.v1",
+  "houses": [{"id":"facade-house","x":15,"z":33.85,"yaw":0}]
+}
