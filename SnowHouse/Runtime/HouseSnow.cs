@@ -63,6 +63,12 @@ namespace DormPlay
             void Advance(){accessStepping=true;try{FixedUpdate();}finally{accessStepping=false;}}
             float Depth(Vector3 p)=>houseSnow.LooseAt(p-houseSnow.transform.position,ThinSurface.Kind.Snow);
             bool Sky(Vector3 p,out RaycastHit hit)=>Physics.Raycast(p+Vector3.up*3.5f,Vector3.down,out hit,3.45f,houseSnow.BuildingCover.Mask,QueryTriggerInteraction.Ignore);
+            bool CoveredCell(Vector3 point,out RaycastHit obstacle){
+                var cell=houseSnow.CellCentreWorld(point);
+                float top=houseSnow.BuildingCover.SkyHeight;
+                return Physics.Raycast(new Vector3(cell.x,top,cell.z),Vector3.down,out obstacle,
+                    top-cell.y-.0005f,houseSnow.BuildingCover.Mask,QueryTriggerInteraction.Ignore);
+            }
             for(int i=0;i<12;i++)Advance();
             View();var phases=new List<object>();var samples=new List<object>();var watch=new Stopwatch();
             double SnowP95(List<double> v)=>v.OrderBy(x=>x).ElementAt((int)Math.Ceiling(v.Count*.95)-1);
@@ -82,9 +88,7 @@ namespace DormPlay
             float weatherClock=0,maxDepthError=0;int checkedSamples=0;
             void SampleSky(){
                 for(int i=0;i<checkPoints.Length;i++){
-                    Vector3 p=houseSnow.CellCentreWorld(checkPoints[i]);
-                    float top=houseSnow.BuildingCover.SkyHeight+houseSnow.transform.position.y;
-                    blocked[i]=Physics.Raycast(new Vector3(p.x,top,p.z),Vector3.down,top-p.y-.0005f,houseSnow.BuildingCover.Mask,QueryTriggerInteraction.Ignore);
+                    blocked[i]=CoveredCell(checkPoints[i],out _);
                 }
             }
             if(checkSky)SampleSky();
@@ -146,16 +150,17 @@ namespace DormPlay
                     }
                 }
                 if(phase==1){
-                    snowClear=roofPoints.Where(p=>!Sky(p,out _)).ToArray();
+                    snowClear=roofPoints.Where(p=>!CoveredCell(p,out _)).ToArray();
                     HouseRequire(snowClear.Length>0 && snowClear.All(p=>Depth(p)<.01f),"No actual clear and bare column after hits");
                 }
             }
-            int filled=snowClear.Count(p=>!Sky(p,out _) && Depth(p)>5);
-            bool reference21=required.All(i=>snowClear.Contains(roofPoints[i]) && !Sky(roofPoints[i],out _) && Depth(roofPoints[i])>5);
+            var remainedOpen=snowClear.Where(p=>!CoveredCell(p,out _)).ToArray();
+            int filled=remainedOpen.Count(p=>Depth(p)>5);
+            bool reference21=required.All(i=>snowClear.Contains(roofPoints[i]) && !CoveredCell(roofPoints[i],out _) && Depth(roofPoints[i])>5);
             // The same inputs can send rubble to different columns. Check all open columns,
             // and keep the historical column IDs and their actual obstructions in the receipt.
             bool passed=(!checkSky || (checkedSamples>0 && maxDepthError<.001f)) &&
-                filled>=15 && filled==snowClear.Length && Depth(yard)>22 && Depth(dry)<.01f && Sky(dry,out _);
+                filled>=15 && filled==remainedOpen.Length && Depth(yard)>22 && Depth(dry)<.01f && Sky(dry,out _);
             // Strike the retained sill after all roof/snow measurements; both CADs share this point.
             var wallRay=new Ray(front.transform.TransformPoint(new Vector3(.11f,.37f,-.7f)),front.transform.forward);
             var first=Physics.RaycastAll(wallRay,1.4f).Where(q=>front.Targets.ContainsKey(q.collider)).OrderBy(q=>q.distance).First();
@@ -166,10 +171,10 @@ namespace DormPlay
             HouseRequire(brokenMortar>0,"Retained sill did not respond");
             File.WriteAllText(Path.Combine(villageOutput,"house-snow.json"),JsonConvert.SerializeObject(new{passed,acceptedHits=snowRoofHits,
                 windowCenterM=facade.window.center,windowWidthM=facade.window.width,frontShapeCount,brokenMortar,film,filmFrame,
-                initialCovered=roofPoints.Count,opened=snowClear.Length,filled,courtyardMm=Depth(yard),shelteredMm=Depth(dry),
+                initialCovered=roofPoints.Count,opened=snowClear.Length,openAtBothEnds=remainedOpen.Length,filled,courtyardMm=Depth(yard),shelteredMm=Depth(dry),
                 openingMaxMm=snowClear.Max(p=>Depth(p)),inputOrder=inputs,hitOrder=hits,reference21,checkSky,checkedSamples,maxDepthError,
                 referenceColumns=required.Select(i=>new {id=i,depthMm=Depth(roofPoints[i]),
-                    blocker=Sky(roofPoints[i],out var obstacle)?obstacle.collider.name:null}),
+                    blocker=CoveredCell(roofPoints[i],out var obstacle)?obstacle.collider.name:null}),
                 openPoints=snowClear.Select(p=>new {id=roofPoints.IndexOf(p),depthMm=Depth(p)}),phases,samples},Formatting.Indented));
             Application.Quit(passed?0:1);
         }
