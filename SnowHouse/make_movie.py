@@ -26,6 +26,7 @@ def main():
     timeline += [("02-opening",24,"屋板已开洞，洞下尚未积雪")]
     timeline += [(f"frame-{i:04}",2,"第二场雪从开口落进屋内") for i in range(43,71)]
     timeline += [("03-refill",42,"洞下积雪，旁边有屋顶的地方仍干")]
+    timeline += [("02-opening",30,"门内局部放大 · 停雪，残块周围仍干"),("03-refill",45,"同一位置 · 再次降雪后，开口下的地面变白")]
     command=[args.ffmpeg,"-hide_banner","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24",
              "-s","1600x536","-r","15","-i","-","-an","-c:v","libx264","-crf","17","-pix_fmt","yuv420p","-movflags","+faststart",str(args.output)]
     with subprocess.Popen(command,stdin=subprocess.PIPE) as process:
@@ -34,7 +35,8 @@ def main():
             draw=ImageDraw.Draw(frame)
             for idx,root in enumerate(roots):
                 with Image.open(root/(stem+".png")) as src:
-                    view=src.crop((0,125,1280,800)).resize((800,422),Image.Resampling.LANCZOS)
+                    crop=(552,411,975,634) if "局部放大" in caption or "同一位置" in caption else (0,125,1280,800)
+                    view=src.crop(crop).resize((800,422),Image.Resampling.LANCZOS)
                 x=idx*800
                 frame.paste(view,(x,49))
                 draw.text((x+18,7),("原墙","前墙窗洞右移 0.44 米")[idx],font=label,fill="white")

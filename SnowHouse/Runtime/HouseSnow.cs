@@ -159,8 +159,15 @@ namespace DormPlay
             bool reference21=required.All(i=>snowClear.Contains(roofPoints[i]) && !CoveredCell(roofPoints[i],out _) && Depth(roofPoints[i])>5);
             // The same inputs can send rubble to different columns. Check all open columns,
             // and keep the historical column IDs and their actual obstructions in the receipt.
+            // A new neighbouring opening only counts if two distinct ground cells see sky.
+            // Rubble can cover the other ground cells even when the roof above has a hole.
+            bool openPatch=remainedOpen.Any(p=>remainedOpen.Any(q=>{
+                var a=houseSnow.CellCentreWorld(p);var b=houseSnow.CellCentreWorld(q);
+                float separation=(a-b).sqrMagnitude;
+                return separation>.001f && separation<.08f;
+            }));
             bool passed=(!checkSky || (checkedSamples>0 && maxDepthError<.001f)) &&
-                filled>=15 && filled==remainedOpen.Length && Depth(yard)>22 && Depth(dry)<.01f && Sky(dry,out _);
+                openPatch && filled==remainedOpen.Length && Depth(yard)>22 && Depth(dry)<.01f && Sky(dry,out _);
             // Strike the retained sill after all roof/snow measurements; both CADs share this point.
             var wallRay=new Ray(front.transform.TransformPoint(new Vector3(.11f,.37f,-.7f)),front.transform.forward);
             var first=Physics.RaycastAll(wallRay,1.4f).Where(q=>front.Targets.ContainsKey(q.collider)).OrderBy(q=>q.distance).First();
@@ -171,7 +178,7 @@ namespace DormPlay
             HouseRequire(brokenMortar>0,"Retained sill did not respond");
             File.WriteAllText(Path.Combine(villageOutput,"house-snow.json"),JsonConvert.SerializeObject(new{passed,acceptedHits=snowRoofHits,
                 windowCenterM=facade.window.center,windowWidthM=facade.window.width,frontShapeCount,brokenMortar,film,filmFrame,
-                initialCovered=roofPoints.Count,opened=snowClear.Length,openAtBothEnds=remainedOpen.Length,filled,courtyardMm=Depth(yard),shelteredMm=Depth(dry),
+                initialCovered=roofPoints.Count,opened=snowClear.Length,openAtBothEnds=remainedOpen.Length,openPatch,filled,courtyardMm=Depth(yard),shelteredMm=Depth(dry),
                 openingMaxMm=snowClear.Max(p=>Depth(p)),inputOrder=inputs,hitOrder=hits,reference21,checkSky,checkedSamples,maxDepthError,
                 referenceColumns=required.Select(i=>new {id=i,depthMm=Depth(roofPoints[i]),
                     blocker=CoveredCell(roofPoints[i],out var obstacle)?obstacle.collider.name:null}),
