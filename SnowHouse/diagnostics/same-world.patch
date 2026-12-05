@@ -24,7 +24,7 @@
          internal void Dispose() { Object.Destroy(mesh); if(display)Object.Destroy(display.gameObject); }
 --- a/SnowHouse/Runtime/BuildingSnow.cs
 +++ b/SnowHouse/Runtime/BuildingSnow.cs
-@@ -344,6 +344,15 @@
+@@ -367,6 +367,15 @@
          Object.Destroy(snow);
      }
  
@@ -40,7 +40,7 @@
      sealed class Patch
      {
          internal Transform owner;
-@@ -578,6 +587,15 @@
+@@ -606,6 +615,15 @@
              mesh.SetVertices(points); mesh.SetNormals(normals); mesh.SetUVs(0,uv); mesh.SetTriangles(indices,0);
          }
  

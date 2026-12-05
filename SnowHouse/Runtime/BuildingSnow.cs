@@ -30,6 +30,7 @@ internal sealed class BuildingSnow
     readonly Dictionary<Collider,Transform> owners=new();
     readonly Dictionary<EntityId,Transform> ownersById=new();
     readonly List<Skin> rescanned=new();
+    readonly List<(Transform owner,Vector3 point)> discover=new();
 
     readonly List<Patch> checks=new();
     internal int MeshWrites { get; private set; }
@@ -197,7 +198,7 @@ internal sealed class BuildingSnow
     {
         if(!Enabled || (!fullScan && !hasDirty))return;
         double start=Clock();
-        checks.Clear();rescanned.Clear();
+        checks.Clear();rescanned.Clear();discover.Clear();
         // A face narrower than one ground cell can fall between every sky ray.
         // Include it through a sample on its actual mesh, independent of the ground grid.
         foreach (var entry in receivers)
@@ -216,10 +217,10 @@ internal sealed class BuildingSnow
             var matrix=owner.localToWorldMatrix;
             foreach(var face in entry.Value.faces){
                 if(matrix.MultiplyVector(face.normal).normalized.y<.64f)continue;
-                if(!FacesSky(owner,matrix.MultiplyPoint3x4(face.centre),SkyHeight))continue;
-                visible.Add(owner);break;
+                discover.Add((owner,matrix.MultiplyPoint3x4(face.centre)));
             }
         }
+        DiscoverVisible();
         foreach (var owner in visible)
         {
             if (!owner || !owner.gameObject.activeInHierarchy || !owner.GetComponent<MeshRenderer>().enabled) continue;
@@ -299,6 +300,28 @@ internal sealed class BuildingSnow
         ExposureRays+=checks.Count*4;
     }
 
+    void DiscoverVisible(){
+        if(discover.Count==0)return;
+        var block=blocks[0];block.Allocate();
+        var scene=Physics.defaultPhysicsScene;
+        var query=new QueryParameters(Mask,false,QueryTriggerInteraction.Ignore,Physics.queriesHitBackfaces);
+        for(int start=0;start<discover.Count;start+=block.rays.Length){
+            int count=Mathf.Min(discover.Count-start,block.rays.Length);
+            for(int i=0;i<count;i++){
+                var p=discover[start+i].point;
+                float sky=Mathf.Max(SkyHeight,p.y+.5f);
+                block.rays[i]=new RaycastCommand(scene,new Vector3(p.x,sky,p.z),Vector3.down,query,sky-p.y+.008f);
+            }
+            RaycastCommand.ScheduleBatch(block.rays.GetSubArray(0,count),block.hits.GetSubArray(0,count),64,1,default).Complete();
+            for(int i=0;i<count;i++){
+                var q=discover[start+i];var h=block.hits[i];
+                if(!visible.Contains(q.owner) && h.collider && Mathf.Abs(h.point.y-q.point.y)<=.006f &&
+                    FacesSky(q.owner,q.point,SkyHeight))visible.Add(q.owner);
+            }
+            ExposureRays+=count;
+        }
+    }
+
     bool FacesSky(Transform owner, Vector3 centre, float sky)
     {
         ExposureRays++;
@@ -376,6 +399,8 @@ internal sealed class BuildingSnow
         Quaternion checkedRotation;
         Matrix4x4 exposurePose;
         int poseRevision;
+        bool upwardCurrent;
+        readonly List<Patch> upward=new();
 
         readonly BuildingSnow cover;
         internal bool Active=>owner && owner.gameObject.activeInHierarchy;
@@ -429,9 +454,11 @@ internal sealed class BuildingSnow
             bool all=cover.fullScan || matrix!=exposurePose;
             // Unity's == tolerates small pose changes. Use the historic dirty rule for
             // selecting faces, and exact matrix equality for reusing their ray coordinates.
-            if(!matrix.Equals(exposurePose))poseRevision++;
+            if(!matrix.Equals(exposurePose)){poseRevision++;upwardCurrent=false;}
+            bool rebuildList=all && !upwardCurrent;
+            if(rebuildList)upward.Clear();
             exposurePose=matrix;
-            foreach(var p in patches){
+            foreach(var p in upwardCurrent?upward:patches){
                 if(!all && !cover.Dirty(p.cm,p.minY) && !cover.Dirty(p.ca,p.minY) &&
                     !cover.Dirty(p.cb,p.minY) && !cover.Dirty(p.cc,p.minY))continue;
                 p.exposed=false;
@@ -446,8 +473,9 @@ internal sealed class BuildingSnow
                     p.cm=Column(p.worldCentre);p.ca=Column(p.worldA);p.cb=Column(p.worldB);p.cc=Column(p.worldC);
                     p.minY=Mathf.Min(Mathf.Min(p.worldA.y,p.worldB.y),Mathf.Min(p.worldC.y,p.worldCentre.y));
                 }
-                if(p.up)cover.checks.Add(p);
+                if(p.up){cover.checks.Add(p);if(rebuildList)upward.Add(p);}
             }
+            if(rebuildList)upwardCurrent=true;
         }
         internal bool CollectExposed(){
             lit.Clear();
