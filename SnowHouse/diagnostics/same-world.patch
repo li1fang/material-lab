@@ -1,0 +1,139 @@
+--- a/SnowHouse/Runtime/ReferenceBuildingSnow.cs
++++ b/SnowHouse/Runtime/ReferenceBuildingSnow.cs
+@@ -283,6 +283,11 @@
+         Object.Destroy(snow);
+     }
+ 
++    internal bool Has(Transform id)=>skins.ContainsKey(id);
++    internal int SkinCount=>skins.Count;
++    internal int Count(Transform id)=>skins[id].Count;
++    internal bool Lit(Transform id,int i)=>skins[id].Lit(i);
++    internal float Depth(Transform id,int i)=>skins[id].Depth(i);
+     sealed class Patch
+     {
+         internal Vector3 a, b, c, normal, centre;
+@@ -510,6 +515,9 @@
+             mesh.SetVertices(points); mesh.SetNormals(normals); mesh.SetUVs(0,uv); mesh.SetTriangles(indices,0);
+         }
+ 
++        internal int Count=>patches.Count;
++        internal bool Lit(int i)=>patches[i].exposed;
++        internal float Depth(int i)=>patches[i].depth;
+         internal void SetVisible(bool on) { if (display) display.enabled=on; }
+         internal void Clear() { foreach(var p in patches) p.depth=0; drawnPatches=0;mesh.Clear(); }
+         internal void Dispose() { Object.Destroy(mesh); if(display)Object.Destroy(display.gameObject); }
+--- a/SnowHouse/Runtime/BuildingSnow.cs
++++ b/SnowHouse/Runtime/BuildingSnow.cs
+@@ -344,6 +344,15 @@
+         Object.Destroy(snow);
+     }
+ 
++    internal int Compare(ReferenceBuildingSnow other){
++        if(other.SkinCount!=skins.Count)throw new System.Exception("Snow skin count differs: "+other.SkinCount+" vs "+skins.Count);
++        int total=0;
++        foreach(var kv in skins){
++            if(!other.Has(kv.Key))throw new System.Exception("Different receiving mesh "+kv.Key.name);
++            total+=kv.Value.Compare(other);
++        }
++        return total;
++    }
+     sealed class Patch
+     {
+         internal Transform owner;
+@@ -578,6 +587,15 @@
+             mesh.SetVertices(points); mesh.SetNormals(normals); mesh.SetUVs(0,uv); mesh.SetTriangles(indices,0);
+         }
+ 
++        internal int Compare(ReferenceBuildingSnow r){
++            if(r.Count(owner)!=patches.Count)throw new System.Exception("Different triangulation");
++            for(int i=0;i<patches.Count;i++){
++                var patch=patches[i];
++                if(patch.exposed!=r.Lit(owner,i) || patch.depth!=r.Depth(owner,i))
++                    throw new System.Exception("Different roof sample "+owner.name+" face="+i+" new="+patch.depth+" ref="+r.Depth(owner,i));
++            }
++            return patches.Count;
++        }
+         internal void SetVisible(bool on) { if (display) display.enabled=on; }
+         internal void Clear() { foreach(var p in patches) p.depth=0; drawnPatches=0;mesh.Clear(); }
+         internal void Dispose() { Object.Destroy(mesh); if(display)Object.Destroy(display.gameObject); }
+--- a/SnowHouse/Runtime/HouseSnow.cs
++++ b/SnowHouse/Runtime/HouseSnow.cs
+@@ -30,7 +30,7 @@
+         }
+         IEnumerator ManualHouseWeather(){
+             houseSnow.Snowing=true;
+-            while(houseSnow){houseSnow.WeatherStep(Time.deltaTime);houseSnow.BuildingCover.AfterMotion();houseSnow.Flush();yield return null;}
++            while(houseSnow){houseSnow.WeatherStep(Time.deltaTime);houseSnow.BuildingCover.AfterMotion();houseSnow.reference.AfterMotion();houseSnow.Flush();yield return null;}
+         }
+         IEnumerator ExerciseHouseSnow()
+         {
+@@ -111,7 +111,7 @@
+                 if(houseSnow.Snowing){
+                     for(int t=0;t<228;t++){
+                         StepWeather(.1f);
+-                        if(t%8==7){Advance();houseSnow.BuildingCover.AfterMotion();houseSnow.Flush();View();yield return null;
++                        if(t%8==7){Advance();houseSnow.BuildingCover.AfterMotion();houseSnow.reference.AfterMotion();houseSnow.Flush();View();yield return null;
+                             if(film)yield return Capture();}
+                     }
+                 }
+@@ -126,7 +126,7 @@
+                     double queue=cover.queueMs,command=cover.commandMs,job=cover.jobMs,result=cover.resultMs,ground=cover.groundMs;
+                     var scan=cover.ScanMs;var mesh=cover.MeshMs;var cells=cover.SkyCells;var rays=cover.ExposureRays;
+                     watch.Restart();
+-                    StepWeather(1f/60f);houseSnow.BuildingCover.AfterMotion();houseSnow.Flush();
++                    StepWeather(1f/60f);houseSnow.BuildingCover.AfterMotion();houseSnow.reference.AfterMotion();houseSnow.Flush();
+                     watch.Stop();costs.Add(watch.Elapsed.TotalMilliseconds);
+                     View();yield return null;
+                     frames.Add((Time.realtimeSinceStartupAsDouble-t)*1000);
+@@ -136,6 +136,7 @@
+                 }
+                 samples.Add(new {phase,trace,weatherUpdateP95Ms=SnowP95(costs),frameIntervalP95Ms=SnowP95(frames),weatherUpdateMaxMs=costs.Max(),frameIntervalMaxMs=frames.Max(),heavy});
+                 if(phase<0)continue;
++                int matchingPatches=houseSnow.BuildingCover.Compare(houseSnow.reference);UnityEngine.Debug.Log("SNOW_ORACLE phase="+phase+" matched="+matchingPatches);
+                 phases.Add(new {phase,yardMm=Depth(yard),roomMm=Depth(dry),roofDepthMax=roofPoints.Where(p=>Sky(p,out _)).Select(p=>{
+                     Sky(p,out var m);return houseSnow.BuildingCover.DepthAt(m)*1000;}).DefaultIfEmpty().Max()});
+                 View();yield return new WaitForEndOfFrame();SaveHouseFrame(new[]{"01-snow","02-opening","03-refill"}[phase]);
+--- a/SnowHouse/Runtime/ThinSurfaceWeather.cs
++++ b/SnowHouse/Runtime/ThinSurfaceWeather.cs
+@@ -9,10 +9,12 @@
+     const float BaseMm=30f, CeilingMm=116f, WeatherCell=Span/WeatherSize;
+     internal const float MaxSnowMetres=CeilingMm*.001f;
+     const float SnowMmPerSecond=1.25f;
++    internal ReferenceBuildingSnow reference;
+     internal BuildingSnow BuildingCover {get;private set;}
+     float coverSeconds;
+     internal void MountSnow(MeshCollider[] shapes,bool bareStart=false,Transform projection=null)
+     {
++        reference=new ReferenceBuildingSnow(shapes,assets,projection);reference.Display(false);
+         BuildingCover=new BuildingSnow(shapes,assets,projection);
+         if(bareStart){Array.Clear(layer[0],0,Count);weatherDirty=true;RefreshSky();return;}
+         SeedBuildingSnow();
+@@ -203,6 +205,7 @@
+             weatherDirty=true;
+             coverSeconds+=seconds;
+             if(coverSeconds>=.5f){
++                reference?.Deposit(coverSeconds*SnowMmPerSecond*.001f,Wind);
+                 BuildingCover?.Deposit(coverSeconds*SnowMmPerSecond*.001f,Wind);
+                 coverSeconds=0;
+             }
+@@ -231,6 +234,7 @@
+         float sky=BuildingCover!=null?BuildingCover.SkyHeight-transform.position.y:3f;
+         var offset=transform.position;
+         int mask=BuildingCover?.Mask??(1<<8);
++        reference?.BeginScan(force);
+         BuildingCover?.BeginScan(force);
+         if(skyIndices==null || skyIndices.Length!=Count){
+             ReleaseSky();
+@@ -271,10 +275,10 @@
+                 bool covered=slot>=0 && hit.collider;
+                 if(slot==-2)covered=Physics.Raycast(origin+offset,Vector3.down,out hit,sky-BaseAt(origin)-.0005f,mask,QueryTriggerInteraction.Ignore);
+                 overhead[index]=covered;
+-                if(covered && BuildingCover!=null && BuildingCover.Enabled && hit.normal.y>=.64f)BuildingCover.See(hit.collider);
++                if(covered && BuildingCover!=null && BuildingCover.Enabled && hit.normal.y>=.64f){BuildingCover.See(hit.collider);reference.See(hit.collider);}
+             }
+         if(BuildingCover!=null)BuildingCover.groundMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-start)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+-        BuildingCover?.EndScan();
++        BuildingCover?.EndScan();reference?.EndScan();
+         if(BuildingCover!=null)BuildingCover.ScanMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-start)*1000.0/System.Diagnostics.Stopwatch.Frequency;
+     }
+     void Transport(int k,float dt){

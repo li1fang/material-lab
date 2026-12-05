@@ -201,6 +201,7 @@ public sealed partial class ThinSurface : MonoBehaviour
     partial void ReleaseLiveDisplay();
     void OnDestroy()
     {
+        ReleaseSky();
         BuildingCover?.Dispose();
         foreach(var m in materials)if(m)Destroy(m);
         foreach(var m in masks)if(m)Destroy(m);

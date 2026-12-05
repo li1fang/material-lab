@@ -9,7 +9,17 @@ internal sealed class BuildingSnow
     readonly HashSet<Transform> visible = new();
     readonly Dictionary<Transform, Skin> skins = new();
     readonly HashSet<Skin> exposed = new();
+    // Dense indices cover the original building; pieces which travel outside use the sparse map.
     readonly Dictionary<Vector2Int,float> dirtyColumns = new();
+    readonly int x0,z0,nx,nz;
+    readonly float[] dirtyTop;
+    readonly int[] scanStamp;
+    int generation;
+    bool hasDirty;
+    int Index(Vector2Int c){
+        int x=c.x-x0,z=c.y-z0;
+        return (uint)x<(uint)nx && (uint)z<(uint)nz ? z*nx+x : -1;
+    }
     readonly List<Transform> replacements = new();
     bool fullScan = true;
     readonly Material snow;
@@ -20,14 +30,15 @@ internal sealed class BuildingSnow
     readonly Dictionary<Collider,Transform> owners=new();
     readonly Dictionary<EntityId,Transform> ownersById=new();
     readonly List<Skin> rescanned=new();
-    readonly List<(Transform owner,Patch patch,Vector3 centre,Vector3 a,Vector3 b,Vector3 c)> checks=new();
-    NativeArray<RaycastCommand> commands;
-    NativeArray<RaycastHit> answers;
+
+    readonly List<Patch> checks=new();
     internal int MeshWrites { get; private set; }
     internal int ExposureRays {get;private set;}
     internal int SkyCells {get;private set;}
     internal double ScanMs, MeshMs;
 
+    internal double queueMs, commandMs, jobMs, resultMs, groundMs;
+    internal static double Clock()=>System.Diagnostics.Stopwatch.GetTimestamp()*1000.0/System.Diagnostics.Stopwatch.Frequency;
     readonly Transform projection;
     internal BuildingSnow(MeshCollider[] shapes, GroundSurfaceAssets assets,Transform projection=null)
     {
@@ -45,6 +56,14 @@ internal sealed class BuildingSnow
                 receivers.Add(t,new Receiver(t));
             top = Mathf.Max(top, shape.bounds.max.y + 1f);
         }
+        if(shapes.Length>0){
+            var bounds=shapes[0].bounds;
+            foreach(var shape in shapes)bounds.Encapsulate(shape.bounds);
+            var footprint=Footprint(bounds);
+            x0=footprint.xMin;z0=footprint.yMin;
+            nx=Mathf.Min(256,footprint.width);nz=Mathf.Min(256,footprint.height);
+        }
+        dirtyTop=new float[nx*nz];scanStamp=new int[nx*nz];
         SkyHeight = top;
         snow = new Material(assets.Load<Shader>("BuildingSnow"));
         snow.mainTexture = assets.Load<Texture2D>("snow_02_diff_1k");
@@ -62,19 +81,31 @@ internal sealed class BuildingSnow
         foreach(var p in area.allPositionsWithin)if(Dirty(p,minY))return true;
         return false;
     }
-    bool Dirty(Vector2Int column,float y)=>dirtyColumns.TryGetValue(column,out float top) && top>=y-.008f;
+    bool Dirty(Vector2Int column,float y){
+        int i=Index(column);
+        if(i>=0)return scanStamp[i]==generation && dirtyTop[i]>=y-.008f;
+        return dirtyColumns.TryGetValue(column,out float top) && top>=y-.008f;
+    }
     void Mark(RectInt area,float top){
         foreach(var p in area.allPositionsWithin){
+            hasDirty=true;
+            int i=Index(p);
+            if(i>=0){
+                if(scanStamp[i]!=generation || top>dirtyTop[i])dirtyTop[i]=top;
+                scanStamp[i]=generation;
+                continue;
+            }
             if(!dirtyColumns.TryGetValue(p,out float previous)||top>previous)dirtyColumns[p]=top;
         }
     }
+    internal bool SkyDirty(Vector3 point)=>fullScan || Dirty(Column(point),float.NegativeInfinity);
     internal bool NeedsSky(Vector3 point){
-        if(!fullScan && !dirtyColumns.ContainsKey(Column(point)))return false;
+        if(!fullScan && !Dirty(Column(point),float.NegativeInfinity))return false;
         SkyCells++;return true;
     }
     internal void BeginScan(bool force){
         fullScan|=force;
-        dirtyColumns.Clear();visible.Clear();replacements.Clear();
+        generation++;hasDirty=false;dirtyColumns.Clear();visible.Clear();replacements.Clear();
         foreach(var kv in receivers){
             var r=kv.Value;
             float previousTop=r.top;
@@ -164,7 +195,8 @@ internal sealed class BuildingSnow
 
     internal void EndScan()
     {
-        if(!Enabled || (!fullScan && dirtyColumns.Count==0))return;
+        if(!Enabled || (!fullScan && !hasDirty))return;
+        double start=Clock();
         checks.Clear();rescanned.Clear();
         // A face narrower than one ground cell can fall between every sky ray.
         // Include it through a sample on its actual mesh, independent of the ground grid.
@@ -185,8 +217,7 @@ internal sealed class BuildingSnow
             foreach(var face in entry.Value.faces){
                 if(matrix.MultiplyVector(face.normal).normalized.y<.64f)continue;
                 if(!FacesSky(owner,matrix.MultiplyPoint3x4(face.centre),SkyHeight))continue;
-                visible.Add(owner);
-                break;
+                visible.Add(owner);break;
             }
         }
         foreach (var owner in visible)
@@ -200,6 +231,7 @@ internal sealed class BuildingSnow
                 skin.QueueExposure();rescanned.Add(skin);
             }
         }
+        queueMs+=Clock()-start;
         CheckPatches();
         foreach(var skin in rescanned){
             if(skin.CollectExposed())exposed.Add(skin);else exposed.Remove(skin);
@@ -207,35 +239,64 @@ internal sealed class BuildingSnow
         fullScan=false;
     }
 
+    // Two independent buffers let the workers cast a block while the main thread
+    // prepares the next one. All jobs finish before any material or physics step.
+    const int FacesPerBlock=4096;
+    sealed class RayBlock {
+        internal NativeArray<RaycastCommand> rays;
+        internal NativeArray<RaycastHit> hits;
+        internal Unity.Jobs.JobHandle handle;
+        internal int first,count;
+        internal void Allocate(){
+            if(rays.IsCreated)return;
+            rays=new NativeArray<RaycastCommand>(4*FacesPerBlock,Allocator.Persistent,NativeArrayOptions.UninitializedMemory);
+            hits=new NativeArray<RaycastHit>(4*FacesPerBlock,Allocator.Persistent,NativeArrayOptions.UninitializedMemory);
+        }
+        internal void Dispose(){
+            if(count>0)handle.Complete();
+            if(rays.IsCreated)rays.Dispose();
+            if(hits.IsCreated)hits.Dispose();
+        }
+    }
+    readonly RayBlock[] blocks={new RayBlock(),new RayBlock()};
+
     void CheckPatches(){
-        int count=checks.Count*4;
-        if(count==0)return;
-        if(!commands.IsCreated || commands.Length<count){
-            if(commands.IsCreated){commands.Dispose();answers.Dispose();}
-            int capacity=Mathf.NextPowerOfTwo(count);
-            commands=new NativeArray<RaycastCommand>(capacity,Allocator.Persistent,NativeArrayOptions.UninitializedMemory);
-            answers=new NativeArray<RaycastHit>(capacity,Allocator.Persistent,NativeArrayOptions.UninitializedMemory);
-        }
+        var scene=Physics.defaultPhysicsScene;
         var query=new QueryParameters(Mask,false,QueryTriggerInteraction.Ignore,Physics.queriesHitBackfaces);
-        void Ray(int n,Vector3 p){
+        void Ray(NativeArray<RaycastCommand> dst,int n,Vector3 p){
             float sky=Mathf.Max(SkyHeight,p.y+.5f);
-            commands[n]=new RaycastCommand(new Vector3(p.x,sky,p.z),Vector3.down,query,sky-p.y+.008f);
+            dst[n]=new RaycastCommand(scene,new Vector3(p.x,sky,p.z),Vector3.down,query,sky-p.y+.008f);
         }
-        bool Received(int n,Transform owner,float y){
-            var h=answers[n];
-            return ownersById.TryGetValue(h.colliderEntityId,out var actual) && actual==owner && Mathf.Abs(h.point.y-y)<=.006f;
+        bool Received(RaycastHit h,Transform owner,float y)=>
+            ownersById.TryGetValue(h.colliderEntityId,out var actual) && actual==owner && Mathf.Abs(h.point.y-y)<=.006f;
+        void Collect(RayBlock block){
+            if(block.count==0)return;
+            double start=Clock();
+            block.handle.Complete();
+            jobMs+=Clock()-start;start=Clock();
+            for(int i=0;i<block.count;i++){
+                var p=checks[block.first+i];int n=i*4;
+                p.exposed=Received(block.hits[n],p.owner,p.worldCentre.y) && Received(block.hits[n+1],p.owner,p.worldA.y)
+                    && Received(block.hits[n+2],p.owner,p.worldB.y) && Received(block.hits[n+3],p.owner,p.worldC.y);
+            }
+            block.count=0;resultMs+=Clock()-start;
         }
-        for(int i=0;i<checks.Count;i++){
-            var q=checks[i];int n=i*4;
-            Ray(n,q.centre);Ray(n+1,q.a);Ray(n+2,q.b);Ray(n+3,q.c);
+        for(int first=0,b=0;first<checks.Count;first+=FacesPerBlock,b^=1){
+            var block=blocks[b];Collect(block);
+            double start=Clock();
+            block.Allocate();block.first=first;
+            int count=Mathf.Min(FacesPerBlock,checks.Count-first);
+            for(int i=0;i<count;i++){
+                var p=checks[first+i];int n=i*4;
+                Ray(block.rays,n,p.worldCentre);Ray(block.rays,n+1,p.worldA);Ray(block.rays,n+2,p.worldB);Ray(block.rays,n+3,p.worldC);
+            }
+            block.handle=RaycastCommand.ScheduleBatch(block.rays.GetSubArray(0,count*4),block.hits.GetSubArray(0,count*4),64,1,default);
+            block.count=count;
+            Unity.Jobs.JobHandle.ScheduleBatchedJobs();
+            commandMs+=Clock()-start;
         }
-        RaycastCommand.ScheduleBatch(commands.GetSubArray(0,count),answers.GetSubArray(0,count),64,1,default).Complete();
-        ExposureRays+=count;
-        for(int i=0;i<checks.Count;i++){
-            var q=checks[i];int n=i*4;
-            q.patch.exposed=Received(n,q.owner,q.centre.y) && Received(n+1,q.owner,q.a.y) &&
-                Received(n+2,q.owner,q.b.y) && Received(n+3,q.owner,q.c.y);
-        }
+        Collect(blocks[0]);Collect(blocks[1]);
+        ExposureRays+=checks.Count*4;
     }
 
     bool FacesSky(Transform owner, Vector3 centre, float sky)
@@ -278,18 +339,22 @@ internal sealed class BuildingSnow
 
     internal void Dispose()
     {
-        if(commands.IsCreated){commands.Dispose();answers.Dispose();}
+        foreach(var block in blocks)block.Dispose();
         foreach (var skin in skins.Values) skin.Dispose();
         Object.Destroy(snow);
     }
 
     sealed class Patch
     {
+        internal Transform owner;
+        internal int samplePose=-1;
+        internal bool up;
         internal Vector3 a, b, c, normal, centre;
         internal float depth;
         internal bool exposed;
         internal Vector2Int ca,cb,cc,cm;
         internal float minY;
+        internal Vector3 worldCentre,worldA,worldB,worldC;
     }
 
     sealed class Skin
@@ -310,6 +375,7 @@ internal sealed class BuildingSnow
         readonly Matrix4x4 textureFrame;
         Quaternion checkedRotation;
         Matrix4x4 exposurePose;
+        int poseRevision;
 
         readonly BuildingSnow cover;
         internal bool Active=>owner && owner.gameObject.activeInHierarchy;
@@ -354,31 +420,33 @@ internal sealed class BuildingSnow
                 else { var m=(c+a)*.5f; Divide(a,b,m); Divide(m,b,c); }
                 return;
             }
-            patches.Add(new Patch{a=a,b=b,c=c,centre=(a+b+c)/3f,normal=cross.normalized});
+            patches.Add(new Patch{owner=owner,a=a,b=b,c=c,centre=(a+b+c)/3f,normal=cross.normalized});
         }
 
         internal void QueueExposure()
         {
             var matrix = owner.localToWorldMatrix;
             bool all=cover.fullScan || matrix!=exposurePose;
+            // Unity's == tolerates small pose changes. Use the historic dirty rule for
+            // selecting faces, and exact matrix equality for reusing their ray coordinates.
+            if(!matrix.Equals(exposurePose))poseRevision++;
             exposurePose=matrix;
-            foreach (var p in patches)
-            {
+            foreach(var p in patches){
                 if(!all && !cover.Dirty(p.cm,p.minY) && !cover.Dirty(p.ca,p.minY) &&
-                    !cover.Dirty(p.cb,p.minY) && !cover.Dirty(p.cc,p.minY)){
-                    continue;
-                }
+                    !cover.Dirty(p.cb,p.minY) && !cover.Dirty(p.cc,p.minY))continue;
                 p.exposed=false;
-                var normal = matrix.MultiplyVector(p.normal).normalized;
-                if (normal.y < .64f) continue;
-                var centre = matrix.MultiplyPoint3x4(p.centre);
-                var a=matrix.MultiplyPoint3x4(Vector3.Lerp(p.a,p.centre,.05f));
-                var b=matrix.MultiplyPoint3x4(Vector3.Lerp(p.b,p.centre,.05f));
-                var c=matrix.MultiplyPoint3x4(Vector3.Lerp(p.c,p.centre,.05f));
-                p.cm=Column(centre);p.ca=Column(a);p.cb=Column(b);p.cc=Column(c);
-                p.minY=Mathf.Min(Mathf.Min(a.y,b.y),Mathf.Min(c.y,centre.y));
-                // A centre ray through a hairline mortar joint must not cover a whole hidden triangle.
-                cover.checks.Add((owner,p,centre,a,b,c));
+                if(p.samplePose!=poseRevision){
+                    p.samplePose=poseRevision;
+                    p.up=matrix.MultiplyVector(p.normal).normalized.y>=.64f;
+                    if(!p.up)continue;
+                    p.worldCentre=matrix.MultiplyPoint3x4(p.centre);
+                    p.worldA=matrix.MultiplyPoint3x4(Vector3.Lerp(p.a,p.centre,.05f));
+                    p.worldB=matrix.MultiplyPoint3x4(Vector3.Lerp(p.b,p.centre,.05f));
+                    p.worldC=matrix.MultiplyPoint3x4(Vector3.Lerp(p.c,p.centre,.05f));
+                    p.cm=Column(p.worldCentre);p.ca=Column(p.worldA);p.cb=Column(p.worldB);p.cc=Column(p.worldC);
+                    p.minY=Mathf.Min(Mathf.Min(p.worldA.y,p.worldB.y),Mathf.Min(p.worldC.y,p.worldCentre.y));
+                }
+                if(p.up)cover.checks.Add(p);
             }
         }
         internal bool CollectExposed(){

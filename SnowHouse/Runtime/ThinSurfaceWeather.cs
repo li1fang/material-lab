@@ -1,4 +1,5 @@
 using System;
+using Unity.Collections;
 using UnityEngine;
 
 public sealed partial class ThinSurface
@@ -216,6 +217,13 @@ public sealed partial class ThinSurface
         }
     }
     bool drying;
+    NativeArray<RaycastCommand> skyCommands;
+    NativeArray<RaycastHit> skyHits;
+    int[] skyIndices;
+    void ReleaseSky(){
+        if(skyCommands.IsCreated)skyCommands.Dispose();
+        if(skyHits.IsCreated)skyHits.Dispose();
+    }
     void RefreshSky(bool force=false){
         SkyUpdates++;
         var start=System.Diagnostics.Stopwatch.GetTimestamp();
@@ -224,24 +232,48 @@ public sealed partial class ThinSurface
         var offset=transform.position;
         int mask=BuildingCover?.Mask??(1<<8);
         BuildingCover?.BeginScan(force);
+        if(skyIndices==null || skyIndices.Length!=Count){
+            ReleaseSky();
+            skyIndices=new int[Count];
+            skyCommands=new NativeArray<RaycastCommand>(Count,Allocator.Persistent,NativeArrayOptions.UninitializedMemory);
+            skyHits=new NativeArray<RaycastHit>(Count,Allocator.Persistent,NativeArrayOptions.UninitializedMemory);
+        }
+        int queued=0;
+        var scene=Physics.defaultPhysicsScene;
+        var query=new QueryParameters(mask,false,QueryTriggerInteraction.Ignore,Physics.queriesHitBackfaces);
+        // Keep the original tile traversal for receiver registration. A newly discovered
+        // replacement can dirty later cells; those use the synchronous fallback below.
         for(int z0=0;z0<weatherRows;z0+=tile)for(int x0=0;x0<weatherCols;x0+=tile){
             float half=WeatherCell*tile*.5f;
             var centre=new Vector3(MidX(x0)-WeatherCell*.5f+half,sky*.5f,MidZ(z0)-WeatherCell*.5f+half);
             bool checkedTile=false,hasBrick=false;
             for(int z=z0;z<Mathf.Min(z0+tile,weatherRows);z++)for(int x=x0;x<Mathf.Min(x0+tile,weatherCols);x++){
+                int index=z*weatherCols+x;
                 var origin=new Vector3(MidX(x),sky,MidZ(z));
-                if(BuildingCover!=null && !BuildingCover.NeedsSky(origin+offset))continue;
+                skyIndices[index]=-2;
+                if(BuildingCover!=null && !BuildingCover.SkyDirty(origin+offset))continue;
                 if(!checkedTile){
                     hasBrick=Physics.CheckBox(centre+offset,new Vector3(half,sky*.5f,half),Quaternion.identity,mask,QueryTriggerInteraction.Ignore);
                     checkedTile=true;
                 }
-                RaycastHit hit=default;
-                bool covered=hasBrick && Physics.Raycast(origin+offset,Vector3.down,out hit,sky-BaseAt(origin)-.0005f,mask,QueryTriggerInteraction.Ignore);
-                overhead[z*weatherCols+x]=covered;
-                if(covered && BuildingCover!=null && BuildingCover.Enabled && hit.normal.y>=.64f)
-                    BuildingCover.See(hit.collider);
+                if(!hasBrick){skyIndices[index]=-1;continue;}
+                skyIndices[index]=queued;
+                skyCommands[queued++]=new RaycastCommand(scene,origin+offset,Vector3.down,query,sky-BaseAt(origin)-.0005f);
             }
         }
+        if(queued>0)RaycastCommand.ScheduleBatch(skyCommands.GetSubArray(0,queued),skyHits.GetSubArray(0,queued),64,1,default).Complete();
+        for(int z0=0;z0<weatherRows;z0+=tile)for(int x0=0;x0<weatherCols;x0+=tile)
+            for(int z=z0;z<Mathf.Min(z0+tile,weatherRows);z++)for(int x=x0;x<Mathf.Min(x0+tile,weatherCols);x++){
+                var origin=new Vector3(MidX(x),sky,MidZ(z));
+                if(BuildingCover!=null && !BuildingCover.NeedsSky(origin+offset))continue;
+                int index=z*weatherCols+x, slot=skyIndices[index];
+                RaycastHit hit=slot>=0?skyHits[slot]:default;
+                bool covered=slot>=0 && hit.collider;
+                if(slot==-2)covered=Physics.Raycast(origin+offset,Vector3.down,out hit,sky-BaseAt(origin)-.0005f,mask,QueryTriggerInteraction.Ignore);
+                overhead[index]=covered;
+                if(covered && BuildingCover!=null && BuildingCover.Enabled && hit.normal.y>=.64f)BuildingCover.See(hit.collider);
+            }
+        if(BuildingCover!=null)BuildingCover.groundMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-start)*1000.0/System.Diagnostics.Stopwatch.Frequency;
         BuildingCover?.EndScan();
         if(BuildingCover!=null)BuildingCover.ScanMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-start)*1000.0/System.Diagnostics.Stopwatch.Frequency;
     }

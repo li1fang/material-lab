@@ -117,19 +117,24 @@ namespace DormPlay
                 }
                 var costs=new List<double>();var frames=new List<double>();
                 var heavy=new List<object>();var cover=houseSnow.BuildingCover;
+                var trace=new List<object>(96);
                 for(int i=0;i<96;i++){
                     double t=Time.realtimeSinceStartupAsDouble;
+                    double start=BuildingSnow.Clock();
                     Advance();
+                    double simulation=BuildingSnow.Clock()-start;
+                    double queue=cover.queueMs,command=cover.commandMs,job=cover.jobMs,result=cover.resultMs,ground=cover.groundMs;
                     var scan=cover.ScanMs;var mesh=cover.MeshMs;var cells=cover.SkyCells;var rays=cover.ExposureRays;
                     watch.Restart();
                     StepWeather(1f/60f);houseSnow.BuildingCover.AfterMotion();houseSnow.Flush();
                     watch.Stop();costs.Add(watch.Elapsed.TotalMilliseconds);
                     View();yield return null;
                     frames.Add((Time.realtimeSinceStartupAsDouble-t)*1000);
+                    if(phase==2)trace.Add(new {frame=i,ms=frames[i],simulation,weather=costs[i],ground=cover.groundMs-ground,queue=cover.queueMs-queue,command=cover.commandMs-command,job=cover.jobMs-job,result=cover.resultMs-result,mesh=cover.MeshMs-mesh,rays=cover.ExposureRays-rays});
                     if(cover.ScanMs!=scan || cover.MeshMs!=mesh)
                         heavy.Add(new {frame=i,scanMs=cover.ScanMs-scan,meshMs=cover.MeshMs-mesh,cells=cover.SkyCells-cells,rays=cover.ExposureRays-rays});
                 }
-                samples.Add(new {phase,weatherUpdateP95Ms=SnowP95(costs),frameIntervalP95Ms=SnowP95(frames),weatherUpdateMaxMs=costs.Max(),frameIntervalMaxMs=frames.Max(),heavy});
+                samples.Add(new {phase,trace,weatherUpdateP95Ms=SnowP95(costs),frameIntervalP95Ms=SnowP95(frames),weatherUpdateMaxMs=costs.Max(),frameIntervalMaxMs=frames.Max(),heavy});
                 if(phase<0)continue;
                 phases.Add(new {phase,yardMm=Depth(yard),roomMm=Depth(dry),roofDepthMax=roofPoints.Where(p=>Sky(p,out _)).Select(p=>{
                     Sky(p,out var m);return houseSnow.BuildingCover.DepthAt(m)*1000;}).DefaultIfEmpty().Max()});
