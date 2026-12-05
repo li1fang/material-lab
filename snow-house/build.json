@@ -1,0 +1,10 @@
+{
+  "loader": "Build/site.loader.js",
+  "dataUrl": "Build/site.data.unityweb",
+  "codeUrl": "Build/site.wasm.unityweb",
+  "frameworkUrl": "Build/site.framework.js.unityweb",
+  "companyName": "Material Lab",
+  "productName": "Snow House",
+  "productVersion": "1",
+  "streamingAssetsUrl": "StreamingAssets"
+}

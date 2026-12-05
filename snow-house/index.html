@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拆屋见雪 · Material Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172126;color:#edf2f1;font:16px system-ui,sans-serif}main{height:100dvh;display:flex;flex-direction:column;max-width:1600px;margin:auto}header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px 16px}h1{font-size:20px;margin:0}nav{display:flex;gap:8px}a{color:inherit;border:1px solid #9eb0af;padding:6px 12px;border-radius:4px;text-decoration:none}a[aria-current]{background:#cfe7df;color:#162222}#status{margin:0;color:#c9d9d6;font-size:14px}canvas{width:100%;height:0;flex:1;background:#253038;display:block;outline:0}footer{font-size:14px;padding:7px 16px}canvas:focus-visible{outline:2px solid #89d8c6;outline-offset:-2px}
+</style><main><header><h1>拆屋见雪</h1><nav aria-label="模式"><a id="play" href="?mode=play">亲手敲屋</a><a id="replay" href="?mode=replay">重放 87 球</a></nav><p id="status" role="status">正在加载小屋…</p></header>
+<canvas id="game" tabindex="0" aria-label="Unity 小屋试玩"></canvas><footer>WASD 移动 · 右键拖动转向 · 指向构件，左键敲击 · 滚轮调力度。重新选择模式可从完好小屋开始。</footer></main>
+<script>
+(async()=>{
+ const c=document.querySelector('canvas'), status=document.querySelector('#status');
+ const replay=new URLSearchParams(location.search).get('mode')==='replay';
+ document.getElementById(replay?'replay':'play').setAttribute('aria-current','page');
+ c.oncontextmenu=e=>e.preventDefault();
+ const frames=[]; let measuring=false,last=0;
+ function frame(t){if(measuring){if(last)frames.push(t-last);last=t;}requestAnimationFrame(frame)} requestAnimationFrame(frame);
+ const messages={'01-snow':'第一场雪结束，屋内仍干。','02-opening':'屋板已敲开，第二场雪即将开始。','03-refill':'第二场雪结束。'};
+ window.snowWebNotice=(kind,text)=>{
+   if(kind==='ready'){window.snowReady=true;measuring=replay;last=0;status.textContent=replay?'正在重放同一串球和两场雪。':'点击画面即可开始。';}
+   if(kind==='hud'){status.textContent=text;window.snowHUD=text;}
+   if(kind==='phase')status.textContent=messages[text]??text;
+   if(kind==='done'){measuring=false;window.snowFrameIntervals=frames.slice();status.textContent=text==='1'?'回放完成。可切到「亲手敲屋」。':'回放完成，积雪验收有差异。';}
+ };
+ const config=await fetch('build.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+ await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=config.loader;s.onload=resolve;s.onerror=reject;document.head.append(s)});
+ await createUnityInstance(c,{...config,devicePixelRatio:1,matchWebGLToCanvasSize:true},prog=>{if(prog<1&&!window.snowReady)status.textContent='正在加载小屋 '+Math.round(prog*100)+'%';});
+ c.focus();
+})().catch(e=>{console.error(e);document.querySelector('#status').textContent='载入失败 · '+(e.message??e)});
+</script></html>
