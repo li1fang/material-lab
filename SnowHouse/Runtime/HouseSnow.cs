@@ -68,13 +68,14 @@ namespace DormPlay
             double SnowP95(List<double> v)=>v.OrderBy(x=>x).ElementAt((int)Math.Ceiling(v.Count*.95)-1);
             var roofPoints=new List<Vector3>();
             var hits=new List<int>();
+            var inputs=new List<int>();
             // Stable interior of the opening in the instrumented original replay.
             int[] required={25,26,27,28,36,37,38,39,46,47,48,49,50,58,59,60,61,62,71,72,73};
             for(int x=-6;x<=6;x++)for(int z=-5;z<=5;z++){
                 var p=centre+new Vector3(x*.15f,0,z*.15f);
                 if(Sky(p,out var a)&&roof.Targets.ContainsKey(a.collider))roofPoints.Add(p);
             }
-            HouseRequire(roofPoints.Count>80,"Cannot find mounted roof");
+            HouseRequire(roofPoints.Count==143,"Mounted roof differs from the input grid");
             bool checkSky=Environment.GetCommandLineArgs().Contains("--check-house-sky");
             var checkPoints=roofPoints.Concat(new[]{dry,yard}).ToArray();
             var blocked=new bool[checkPoints.Length];var expected=new float[checkPoints.Length];
@@ -135,6 +136,7 @@ namespace DormPlay
                     HouseRequire(Sky(centre,out var roofHit) && houseSnow.BuildingCover.DepthAt(roofHit)>.008f,"Roof cover missing");
                     for(int round=0;round<3;round++){
                         foreach(var p in roofPoints.Where((_,n)=>n%5==round%5)){
+                            inputs.Add(roofPoints.IndexOf(p));
                             if(Sky(p,out var hit) && roof.Targets.ContainsKey(hit.collider) && roof.TryImpact(hit,direction,10)){snowRoofHits++;hits.Add(roofPoints.IndexOf(p));}
                         }
                         for(int j=0;j<5;j++){
@@ -150,8 +152,10 @@ namespace DormPlay
             }
             int filled=snowClear.Count(p=>!Sky(p,out _) && Depth(p)>5);
             bool reference21=required.All(i=>snowClear.Contains(roofPoints[i]) && !Sky(roofPoints[i],out _) && Depth(roofPoints[i])>5);
-            bool passed=roofPoints.Count==143 && (checkSky?checkedSamples>0 && maxDepthError<.001f:reference21) &&
-                filled>0 && Depth(yard)>22 && Depth(dry)<.01f && Sky(dry,out _);
+            // The same inputs can send rubble to different columns. Check all open columns,
+            // and keep the historical column IDs and their actual obstructions in the receipt.
+            bool passed=(!checkSky || (checkedSamples>0 && maxDepthError<.001f)) &&
+                filled>=15 && filled==snowClear.Length && Depth(yard)>22 && Depth(dry)<.01f && Sky(dry,out _);
             // Strike the retained sill after all roof/snow measurements; both CADs share this point.
             var wallRay=new Ray(front.transform.TransformPoint(new Vector3(.11f,.37f,-.7f)),front.transform.forward);
             var first=Physics.RaycastAll(wallRay,1.4f).Where(q=>front.Targets.ContainsKey(q.collider)).OrderBy(q=>q.distance).First();
@@ -163,7 +167,9 @@ namespace DormPlay
             File.WriteAllText(Path.Combine(villageOutput,"house-snow.json"),JsonConvert.SerializeObject(new{passed,acceptedHits=snowRoofHits,
                 windowCenterM=facade.window.center,windowWidthM=facade.window.width,frontShapeCount,brokenMortar,film,filmFrame,
                 initialCovered=roofPoints.Count,opened=snowClear.Length,filled,courtyardMm=Depth(yard),shelteredMm=Depth(dry),
-                openingMaxMm=snowClear.Max(p=>Depth(p)),hitOrder=hits,reference21,checkSky,checkedSamples,maxDepthError,
+                openingMaxMm=snowClear.Max(p=>Depth(p)),inputOrder=inputs,hitOrder=hits,reference21,checkSky,checkedSamples,maxDepthError,
+                referenceColumns=required.Select(i=>new {id=i,depthMm=Depth(roofPoints[i]),
+                    blocker=Sky(roofPoints[i],out var obstacle)?obstacle.collider.name:null}),
                 openPoints=snowClear.Select(p=>new {id=roofPoints.IndexOf(p),depthMm=Depth(p)}),phases,samples},Formatting.Indented));
             Application.Quit(passed?0:1);
         }

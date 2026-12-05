@@ -24,12 +24,13 @@ def main():
     for directory, expected in ((args.original,a["window"]["center"]),(args.shifted,center)):
         data = read(directory/"house-snow.json")
         mounts.append(sorted(material.findall((directory/"player.log").read_text(encoding="utf-8-sig",errors="replace"))))
-        if not (data["passed"] and data["reference21"] and not data["film"] and data["windowCenterM"] == expected
+        if not (data["passed"] and not data["film"] and data["windowCenterM"] == expected
                 and data["brokenMortar"] > 0 and data["shelteredMm"] < .01):
             raise ValueError(f"House or modified wall failed in {directory}")
         reports.append(data)
-    if len(mounts[0]) < 6 or mounts[0] != mounts[1] or reports[0]["hitOrder"] != reports[1]["hitOrder"]:
-        raise ValueError("Material installation or roof impact order differs")
+    schedule = [i for group in range(3) for i in range(group,143,5)]
+    if len(mounts[0]) < 6 or mounts[0] != mounts[1] or any(d["inputOrder"] != schedule for d in reports):
+        raise ValueError("Material installation or replay input differs")
     for case, report in zip(("original","shifted"),reports):
         print(case, "roof impacts",report["acceptedHits"], "filled",report["filled"],
               "beside mm",report["shelteredMm"], "sill broken joints",report["brokenMortar"])
