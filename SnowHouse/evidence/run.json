@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "d6b5cd5400368ea135f7d084b8d060528c71d1ee",
+  "engine": "Unity 7000.0.0a20 Windows x64",
+  "graphics": "Direct3D 11, NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "viewport": [
+    1280,
+    800
+  ],
+  "factory": "testground-1-v1.0.0",
+  "releaseZipSha256": "e8bb93793910f27e29e5c05efc5d6572bd8f2daa634eb08b6ae718ea2b69e553",
+  "assemblySha256": "235c5bb749559374f1b8aed9ae9e1d1da0a5449bf80fc5d648247c25d68d7dfa",
+  "weatherSha256": "5d1b1cc0913fdfac74d0ad92afe67e969ed91a4011ec45b625013ebbec7f0451",
+  "cadSha256": {
+    "facade.json": "5b3f502c8e21e98473ba3c3baf23a38adfb6b14f5f9808e18ae2500e88004d25",
+    "recipe.json": "75cb00d2266ab7bde228c77cfdfa2caa2846f69caeb984571acb6d9b074174fc",
+    "shifted.json": "069fa1ae9dd16e48a0c67d475a4da5713eaace915cfb58810587f1fddf3b81f0",
+    "site.json": "fe75481549356efc223aa0527a3dd06537f8be2decc0e31031766cd9ff2e18c6"
+  },
+  "movieSha256": "1d3e4102744c251b314034eb72c88583fbeac5451b02234a7794f0817a6ff701",
+  "cases": [
+    "original",
+    "shifted",
+    "film-original",
+    "film-shifted",
+    "sky-original",
+    "sky-shifted"
+  ],
+  "samplesPerPhase": 96,
+  "frameTiming": "Wall clock between successive rendered frames, outside time lapse and screenshot capture. Single four-phase run per CAD. Film and independent sky checks use fresh processes."
+}

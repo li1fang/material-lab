@@ -1,0 +1,613 @@
+[
+  {
+    "run": "shifted",
+    "source": "c0bda75c121b8924c65b73ae070c3a48aaa63e54",
+    "passed": false,
+    "opened": 21,
+    "filled": 21,
+    "reference21": false,
+    "shelteredMm": 0.0,
+    "openingMaxMm": 30.375,
+    "checkedSamples": 0,
+    "maxDepthError": 0.0
+  },
+  {
+    "run": "original",
+    "source": "df19ed06496b51d30c7c49644f2ccd2f09b4c1c0",
+    "passed": false,
+    "opened": 19,
+    "filled": 16,
+    "reference21": false,
+    "shelteredMm": 0.0,
+    "openingMaxMm": 30.375,
+    "checkedSamples": 0,
+    "maxDepthError": 0.0,
+    "referenceColumns": [
+      {
+        "id": 25,
+        "depthMm": 30.375,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 26,
+        "depthMm": 30.375,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 27,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 28,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 36,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 37,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 38,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 39,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 46,
+        "depthMm": 0.375,
+        "blocker": null
+      },
+      {
+        "id": 47,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 48,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 49,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 50,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 58,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 59,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 60,
+        "depthMm": 4.375,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 61,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 62,
+        "depthMm": 19.75,
+        "blocker": null
+      },
+      {
+        "id": 71,
+        "depthMm": 5.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 72,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 73,
+        "depthMm": 26.625,
+        "blocker": null
+      }
+    ]
+  },
+  {
+    "run": "film-shifted",
+    "source": "5b020f2cff863c11b41554f4d8f88e0784c7bfc9",
+    "passed": false,
+    "opened": 16,
+    "openAtBothEnds": 12,
+    "filled": 12,
+    "reference21": false,
+    "shelteredMm": 0.0,
+    "openingMaxMm": 30.375,
+    "checkedSamples": 0,
+    "maxDepthError": 0.0,
+    "referenceColumns": [
+      {
+        "id": 25,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 26,
+        "depthMm": 6.0,
+        "blocker": null
+      },
+      {
+        "id": 27,
+        "depthMm": 7.875,
+        "blocker": null
+      },
+      {
+        "id": 28,
+        "depthMm": 19.75,
+        "blocker": null
+      },
+      {
+        "id": 36,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 37,
+        "depthMm": 10.625,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 38,
+        "depthMm": 8.5,
+        "blocker": null
+      },
+      {
+        "id": 39,
+        "depthMm": 9.75,
+        "blocker": null
+      },
+      {
+        "id": 46,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 47,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 48,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 49,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 50,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 58,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 59,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 60,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 61,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 62,
+        "depthMm": 27.875,
+        "blocker": null
+      },
+      {
+        "id": 71,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 72,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 73,
+        "depthMm": 30.375,
+        "blocker": null
+      }
+    ]
+  },
+  {
+    "run": "original",
+    "source": "5b020f2cff863c11b41554f4d8f88e0784c7bfc9",
+    "passed": false,
+    "opened": 15,
+    "openAtBothEnds": 12,
+    "filled": 12,
+    "reference21": false,
+    "shelteredMm": 0.0,
+    "openingMaxMm": 30.375,
+    "checkedSamples": 0,
+    "maxDepthError": 0.0,
+    "referenceColumns": [
+      {
+        "id": 25,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 26,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 27,
+        "depthMm": 30.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 28,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 36,
+        "depthMm": 25.375,
+        "blocker": null
+      },
+      {
+        "id": 37,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 38,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 39,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 46,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 47,
+        "depthMm": 19.75,
+        "blocker": null
+      },
+      {
+        "id": 48,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 49,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 50,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 58,
+        "depthMm": 29.375,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 59,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 60,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 61,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 62,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 71,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 72,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 73,
+        "depthMm": 1.875,
+        "blocker": "Spalled hull"
+      }
+    ]
+  },
+  {
+    "run": "shifted",
+    "source": "5b020f2cff863c11b41554f4d8f88e0784c7bfc9",
+    "passed": false,
+    "opened": 5,
+    "openAtBothEnds": 5,
+    "filled": 5,
+    "reference21": false,
+    "shelteredMm": 0.0,
+    "openingMaxMm": 30.375,
+    "checkedSamples": 0,
+    "maxDepthError": 0.0,
+    "referenceColumns": [
+      {
+        "id": 25,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 26,
+        "depthMm": 0.0,
+        "blocker": "Fragment 160"
+      },
+      {
+        "id": 27,
+        "depthMm": 0.0,
+        "blocker": "Fragment 169"
+      },
+      {
+        "id": 28,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 36,
+        "depthMm": 0.0,
+        "blocker": "Fragment 90"
+      },
+      {
+        "id": 37,
+        "depthMm": 0.0,
+        "blocker": "Fragment 160"
+      },
+      {
+        "id": 38,
+        "depthMm": 0.0,
+        "blocker": "Fragment 169"
+      },
+      {
+        "id": 39,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 46,
+        "depthMm": 0.0,
+        "blocker": "Fragment 68"
+      },
+      {
+        "id": 47,
+        "depthMm": 0.0,
+        "blocker": "Fragment 179"
+      },
+      {
+        "id": 48,
+        "depthMm": 0.0,
+        "blocker": "Fragment 159"
+      },
+      {
+        "id": 49,
+        "depthMm": 0.0,
+        "blocker": "Fragment 169"
+      },
+      {
+        "id": 50,
+        "depthMm": 0.0,
+        "blocker": "Fragment 169"
+      },
+      {
+        "id": 58,
+        "depthMm": 0.0,
+        "blocker": "Fragment 179"
+      },
+      {
+        "id": 59,
+        "depthMm": 0.0,
+        "blocker": "Fragment 140"
+      },
+      {
+        "id": 60,
+        "depthMm": 0.0,
+        "blocker": "Fragment 161"
+      },
+      {
+        "id": 61,
+        "depthMm": 0.0,
+        "blocker": "Fragment 165"
+      },
+      {
+        "id": 62,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 71,
+        "depthMm": 0.0,
+        "blocker": "Fragment 124"
+      },
+      {
+        "id": 72,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 73,
+        "depthMm": 30.375,
+        "blocker": null
+      }
+    ]
+  },
+  {
+    "run": "sky-original",
+    "source": "5b020f2cff863c11b41554f4d8f88e0784c7bfc9",
+    "passed": false,
+    "opened": 11,
+    "openAtBothEnds": 10,
+    "filled": 10,
+    "reference21": false,
+    "shelteredMm": 0.0,
+    "openingMaxMm": 30.375,
+    "checkedSamples": 70760,
+    "maxDepthError": 0.0,
+    "referenceColumns": [
+      {
+        "id": 25,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 26,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 27,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 28,
+        "depthMm": 1.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 36,
+        "depthMm": 0.0,
+        "blocker": null
+      },
+      {
+        "id": 37,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 38,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 39,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 46,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 47,
+        "depthMm": 30.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 48,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 49,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 50,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 58,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 59,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 60,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 61,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 62,
+        "depthMm": 30.375,
+        "blocker": null
+      },
+      {
+        "id": 71,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 72,
+        "depthMm": 0.0,
+        "blocker": "Spalled hull"
+      },
+      {
+        "id": 73,
+        "depthMm": 30.375,
+        "blocker": null
+      }
+    ]
+  }
+]

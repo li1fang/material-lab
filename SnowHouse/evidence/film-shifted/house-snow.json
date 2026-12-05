@@ -1,0 +1,525 @@
+{
+  "passed": true,
+  "acceptedHits": 83,
+  "windowCenterM": 0.48,
+  "windowWidthM": 1.2,
+  "frontShapeCount": 238,
+  "brokenMortar": 7,
+  "film": true,
+  "filmFrame": 71,
+  "initialCovered": 143,
+  "opened": 20,
+  "openAtBothEnds": 18,
+  "openPatch": true,
+  "filled": 18,
+  "courtyardMm": 61.0,
+  "shelteredMm": 0.0,
+  "openingMaxMm": 30.375,
+  "inputOrder": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    1,
+    6,
+    11,
+    16,
+    21,
+    26,
+    31,
+    36,
+    41,
+    46,
+    51,
+    56,
+    61,
+    66,
+    71,
+    76,
+    81,
+    86,
+    91,
+    96,
+    101,
+    106,
+    111,
+    116,
+    121,
+    126,
+    131,
+    136,
+    141,
+    2,
+    7,
+    12,
+    17,
+    22,
+    27,
+    32,
+    37,
+    42,
+    47,
+    52,
+    57,
+    62,
+    67,
+    72,
+    77,
+    82,
+    87,
+    92,
+    97,
+    102,
+    107,
+    112,
+    117,
+    122,
+    127,
+    132,
+    137,
+    142
+  ],
+  "hitOrder": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    1,
+    6,
+    11,
+    16,
+    21,
+    26,
+    31,
+    36,
+    41,
+    46,
+    51,
+    56,
+    61,
+    66,
+    71,
+    76,
+    81,
+    86,
+    91,
+    96,
+    101,
+    106,
+    111,
+    116,
+    121,
+    126,
+    131,
+    136,
+    141,
+    2,
+    7,
+    12,
+    17,
+    22,
+    32,
+    42,
+    52,
+    62,
+    67,
+    72,
+    77,
+    82,
+    87,
+    92,
+    97,
+    102,
+    107,
+    112,
+    117,
+    122,
+    127,
+    132,
+    137,
+    142
+  ],
+  "reference21": false,
+  "checkSky": false,
+  "checkedSamples": 0,
+  "maxDepthError": 0.0,
+  "referenceColumns": [
+    {
+      "id": 25,
+      "depthMm": 0.0,
+      "blocker": "Spalled hull"
+    },
+    {
+      "id": 26,
+      "depthMm": 0.0,
+      "blocker": "Spalled hull"
+    },
+    {
+      "id": 27,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 28,
+      "depthMm": 0.0,
+      "blocker": "Fragment 46"
+    },
+    {
+      "id": 36,
+      "depthMm": 0.0,
+      "blocker": "Spalled hull"
+    },
+    {
+      "id": 37,
+      "depthMm": 0.0,
+      "blocker": "Spalled hull"
+    },
+    {
+      "id": 38,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 39,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 46,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 47,
+      "depthMm": 26.25,
+      "blocker": "Fragment 41"
+    },
+    {
+      "id": 48,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 49,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 50,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 58,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 59,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 60,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 61,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 62,
+      "depthMm": 0.0,
+      "blocker": "Spalled hull"
+    },
+    {
+      "id": 71,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 72,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 73,
+      "depthMm": 30.375,
+      "blocker": null
+    }
+  ],
+  "openPoints": [
+    {
+      "id": 16,
+      "depthMm": 30.375
+    },
+    {
+      "id": 27,
+      "depthMm": 30.375
+    },
+    {
+      "id": 38,
+      "depthMm": 30.375
+    },
+    {
+      "id": 39,
+      "depthMm": 30.375
+    },
+    {
+      "id": 46,
+      "depthMm": 30.375
+    },
+    {
+      "id": 47,
+      "depthMm": 26.25
+    },
+    {
+      "id": 48,
+      "depthMm": 30.375
+    },
+    {
+      "id": 49,
+      "depthMm": 30.375
+    },
+    {
+      "id": 50,
+      "depthMm": 30.375
+    },
+    {
+      "id": 56,
+      "depthMm": 30.0
+    },
+    {
+      "id": 57,
+      "depthMm": 30.375
+    },
+    {
+      "id": 58,
+      "depthMm": 30.375
+    },
+    {
+      "id": 59,
+      "depthMm": 30.375
+    },
+    {
+      "id": 60,
+      "depthMm": 30.375
+    },
+    {
+      "id": 61,
+      "depthMm": 30.375
+    },
+    {
+      "id": 70,
+      "depthMm": 30.375
+    },
+    {
+      "id": 71,
+      "depthMm": 30.375
+    },
+    {
+      "id": 72,
+      "depthMm": 30.375
+    },
+    {
+      "id": 73,
+      "depthMm": 30.375
+    },
+    {
+      "id": 100,
+      "depthMm": 22.5
+    }
+  ],
+  "phases": [
+    {
+      "phase": 0,
+      "yardMm": 30.5,
+      "roomMm": 0.0,
+      "roofDepthMax": 29.99999
+    },
+    {
+      "phase": 1,
+      "yardMm": 30.5,
+      "roomMm": 0.0,
+      "roofDepthMax": 29.99999
+    },
+    {
+      "phase": 2,
+      "yardMm": 61.0,
+      "roomMm": 0.0,
+      "roofDepthMax": 60.62496
+    }
+  ],
+  "samples": [
+    {
+      "phase": -1,
+      "weatherUpdateP95Ms": 1.3214,
+      "frameIntervalP95Ms": 17.60930000000016,
+      "weatherUpdateMaxMs": 2.7026,
+      "frameIntervalMaxMs": 28.398300000000987,
+      "heavy": []
+    },
+    {
+      "phase": 0,
+      "weatherUpdateP95Ms": 6.2393,
+      "frameIntervalP95Ms": 18.181800000000692,
+      "weatherUpdateMaxMs": 7.0618,
+      "frameIntervalMaxMs": 18.663400000001218,
+      "heavy": [
+        {
+          "frame": 11,
+          "scanMs": 0.0,
+          "meshMs": 5.6603000000000065,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 17,
+          "scanMs": 5.52819999999997,
+          "meshMs": 0.0,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 41,
+          "scanMs": 0.0,
+          "meshMs": 5.5166000000000395,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 47,
+          "scanMs": 4.90809999999999,
+          "meshMs": 0.0,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 71,
+          "scanMs": 0.0,
+          "meshMs": 6.412199999999984,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 77,
+          "scanMs": 5.166900000000055,
+          "meshMs": 0.0,
+          "cells": 0,
+          "rays": 0
+        }
+      ]
+    },
+    {
+      "phase": 1,
+      "weatherUpdateP95Ms": 1.3801,
+      "frameIntervalP95Ms": 35.914099999999394,
+      "weatherUpdateMaxMs": 3.1445,
+      "frameIntervalMaxMs": 49.73630000000284,
+      "heavy": []
+    },
+    {
+      "phase": 2,
+      "weatherUpdateP95Ms": 13.7946,
+      "frameIntervalP95Ms": 38.32880000000216,
+      "weatherUpdateMaxMs": 90.5698,
+      "frameIntervalMaxMs": 109.9338000000003,
+      "heavy": [
+        {
+          "frame": 17,
+          "scanMs": 0.0,
+          "meshMs": 12.781799999999976,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 23,
+          "scanMs": 88.61799999999994,
+          "meshMs": 0.0,
+          "cells": 5151,
+          "rays": 199705
+        },
+        {
+          "frame": 47,
+          "scanMs": 0.0,
+          "meshMs": 10.527000000000044,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 53,
+          "scanMs": 75.71619999999984,
+          "meshMs": 0.0,
+          "cells": 5101,
+          "rays": 200382
+        },
+        {
+          "frame": 77,
+          "scanMs": 0.0,
+          "meshMs": 12.609300000000076,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 83,
+          "scanMs": 59.429299999999785,
+          "meshMs": 0.0,
+          "cells": 5025,
+          "rays": 200716
+        }
+      ]
+    }
+  ]
+}

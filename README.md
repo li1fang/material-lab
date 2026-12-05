@@ -1,5 +1,13 @@
 # Material Lab · 材料破坏工作台
 
+## 主样例 · 拆屋见雪
+
+从门口看同一栋小屋下两场雪。第一场雪落在完整的屋板上。停雪，敲开右半边屋板；再下雪，门里的地面从破口下方开始变白，旁边仍有屋顶的地方保持干燥。短片左右两边只改了前墙窗洞的位置，末尾放大了门内同一片地面。
+
+[![同机位实拍：停雪敲开屋板，第二场雪落进屋内](SnowHouse/media/snow-house.jpg)](https://raw.githubusercontent.com/li1fang/material-lab/main/SnowHouse/media/snow-house.mp4)
+
+[看同机位短片（MP4）](https://raw.githubusercontent.com/li1fang/material-lab/main/SnowHouse/media/snow-house.mp4) · [从公开包与源码运行](SnowHouse/README.md) · [原墙与改墙 CAD](SnowHouse/CAD) · [整帧耗时与验收数据](SnowHouse/evidence)
+
 ## 墙生成器
 
 用一份 JSON 配方生成 S 砖墙、素混凝土墙或钢筋混凝土墙。可以改门窗洞、窗台、过梁、石膏贴面和后墙间距。生成器在每次打开配方时查找当前已验收的 Testground 1 材料。人可以在 Windows 里亲手敲墙，AI 可以读取 JSON Schema 和实测回执。[入门与配方示例](WallGenerator/README.md) · [下载墙生成器](https://github.com/li1fang/material-lab/releases/tag/wall-generator-v0.2.0)

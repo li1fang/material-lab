@@ -29,7 +29,8 @@ def main():
             raise ValueError(f"House or modified wall failed in {directory}")
         reports.append(data)
     schedule = [i for group in range(3) for i in range(group,143,5)]
-    if len(mounts[0]) < 6 or mounts[0] != mounts[1] or any(d["inputOrder"] != schedule for d in reports):
+    expected_walls = {"front-s","door-s","west-s","east-s","rear-west","rear-east"}
+    if {row[1] for row in mounts[0]} != expected_walls or mounts[0] != mounts[1] or any(d["inputOrder"] != schedule for d in reports):
         raise ValueError("Material installation or replay input differs")
     for case, report in zip(("original","shifted"),reports):
         print(case, "roof impacts",report["acceptedHits"], "filled",report["filled"],

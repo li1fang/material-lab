@@ -1,0 +1,531 @@
+{
+  "passed": true,
+  "acceptedHits": 85,
+  "windowCenterM": 0.48,
+  "windowWidthM": 1.2,
+  "frontShapeCount": 238,
+  "brokenMortar": 7,
+  "film": false,
+  "filmFrame": 0,
+  "initialCovered": 143,
+  "opened": 21,
+  "openAtBothEnds": 21,
+  "openPatch": true,
+  "filled": 21,
+  "courtyardMm": 61.0,
+  "shelteredMm": 0.0,
+  "openingMaxMm": 30.375,
+  "inputOrder": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    1,
+    6,
+    11,
+    16,
+    21,
+    26,
+    31,
+    36,
+    41,
+    46,
+    51,
+    56,
+    61,
+    66,
+    71,
+    76,
+    81,
+    86,
+    91,
+    96,
+    101,
+    106,
+    111,
+    116,
+    121,
+    126,
+    131,
+    136,
+    141,
+    2,
+    7,
+    12,
+    17,
+    22,
+    27,
+    32,
+    37,
+    42,
+    47,
+    52,
+    57,
+    62,
+    67,
+    72,
+    77,
+    82,
+    87,
+    92,
+    97,
+    102,
+    107,
+    112,
+    117,
+    122,
+    127,
+    132,
+    137,
+    142
+  ],
+  "hitOrder": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    1,
+    6,
+    11,
+    16,
+    21,
+    26,
+    31,
+    36,
+    41,
+    46,
+    51,
+    56,
+    61,
+    66,
+    71,
+    76,
+    81,
+    86,
+    91,
+    96,
+    101,
+    106,
+    111,
+    116,
+    121,
+    126,
+    131,
+    136,
+    141,
+    2,
+    7,
+    12,
+    17,
+    22,
+    27,
+    32,
+    42,
+    52,
+    57,
+    62,
+    67,
+    72,
+    77,
+    82,
+    87,
+    92,
+    97,
+    102,
+    107,
+    112,
+    117,
+    122,
+    127,
+    132,
+    137,
+    142
+  ],
+  "reference21": false,
+  "checkSky": true,
+  "checkedSamples": 70760,
+  "maxDepthError": 0.0,
+  "referenceColumns": [
+    {
+      "id": 25,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 26,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 27,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 28,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 36,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 37,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 38,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 39,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 46,
+      "depthMm": 0.0,
+      "blocker": "Spalled hull"
+    },
+    {
+      "id": 47,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 48,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 49,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 50,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 58,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 59,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 60,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 61,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 62,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 71,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 72,
+      "depthMm": 30.375,
+      "blocker": null
+    },
+    {
+      "id": 73,
+      "depthMm": 30.375,
+      "blocker": null
+    }
+  ],
+  "openPoints": [
+    {
+      "id": 25,
+      "depthMm": 30.375
+    },
+    {
+      "id": 26,
+      "depthMm": 30.375
+    },
+    {
+      "id": 27,
+      "depthMm": 30.375
+    },
+    {
+      "id": 28,
+      "depthMm": 30.375
+    },
+    {
+      "id": 36,
+      "depthMm": 30.375
+    },
+    {
+      "id": 37,
+      "depthMm": 30.375
+    },
+    {
+      "id": 38,
+      "depthMm": 30.375
+    },
+    {
+      "id": 39,
+      "depthMm": 30.375
+    },
+    {
+      "id": 47,
+      "depthMm": 30.375
+    },
+    {
+      "id": 48,
+      "depthMm": 30.375
+    },
+    {
+      "id": 49,
+      "depthMm": 30.375
+    },
+    {
+      "id": 50,
+      "depthMm": 30.375
+    },
+    {
+      "id": 51,
+      "depthMm": 30.375
+    },
+    {
+      "id": 58,
+      "depthMm": 30.375
+    },
+    {
+      "id": 59,
+      "depthMm": 30.375
+    },
+    {
+      "id": 60,
+      "depthMm": 30.375
+    },
+    {
+      "id": 61,
+      "depthMm": 30.375
+    },
+    {
+      "id": 62,
+      "depthMm": 30.375
+    },
+    {
+      "id": 71,
+      "depthMm": 30.375
+    },
+    {
+      "id": 72,
+      "depthMm": 30.375
+    },
+    {
+      "id": 73,
+      "depthMm": 30.375
+    }
+  ],
+  "phases": [
+    {
+      "phase": 0,
+      "yardMm": 30.5,
+      "roomMm": 0.0,
+      "roofDepthMax": 29.99999
+    },
+    {
+      "phase": 1,
+      "yardMm": 30.5,
+      "roomMm": 0.0,
+      "roofDepthMax": 29.99999
+    },
+    {
+      "phase": 2,
+      "yardMm": 61.0,
+      "roomMm": 0.0,
+      "roofDepthMax": 60.620785
+    }
+  ],
+  "samples": [
+    {
+      "phase": -1,
+      "weatherUpdateP95Ms": 1.3874,
+      "frameIntervalP95Ms": 19.210100000000452,
+      "weatherUpdateMaxMs": 2.2839,
+      "frameIntervalMaxMs": 31.841500000000522,
+      "heavy": []
+    },
+    {
+      "phase": 0,
+      "weatherUpdateP95Ms": 6.3908,
+      "frameIntervalP95Ms": 22.45020000000153,
+      "weatherUpdateMaxMs": 35.0439,
+      "frameIntervalMaxMs": 41.67640000000006,
+      "heavy": [
+        {
+          "frame": 11,
+          "scanMs": 0.0,
+          "meshMs": 11.915899999999965,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 17,
+          "scanMs": 3.24879999999996,
+          "meshMs": 0.0,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 41,
+          "scanMs": 0.0,
+          "meshMs": 16.16020000000003,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 47,
+          "scanMs": 33.949100000000044,
+          "meshMs": 0.0,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 71,
+          "scanMs": 0.0,
+          "meshMs": 11.92229999999995,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 77,
+          "scanMs": 5.0569000000000415,
+          "meshMs": 0.0,
+          "cells": 0,
+          "rays": 0
+        }
+      ]
+    },
+    {
+      "phase": 1,
+      "weatherUpdateP95Ms": 1.3399,
+      "frameIntervalP95Ms": 50.8223000000001,
+      "weatherUpdateMaxMs": 1.9122,
+      "frameIntervalMaxMs": 94.01990000000282,
+      "heavy": []
+    },
+    {
+      "phase": 2,
+      "weatherUpdateP95Ms": 10.9468,
+      "frameIntervalP95Ms": 34.323600000000454,
+      "weatherUpdateMaxMs": 107.0516,
+      "frameIntervalMaxMs": 128.7836999999996,
+      "heavy": [
+        {
+          "frame": 17,
+          "scanMs": 0.0,
+          "meshMs": 9.257900000000063,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 23,
+          "scanMs": 104.14359999999988,
+          "meshMs": 0.0,
+          "cells": 5216,
+          "rays": 196408
+        },
+        {
+          "frame": 47,
+          "scanMs": 0.0,
+          "meshMs": 9.574299999999994,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 53,
+          "scanMs": 88.9389000000001,
+          "meshMs": 0.0,
+          "cells": 5144,
+          "rays": 197511
+        },
+        {
+          "frame": 77,
+          "scanMs": 0.0,
+          "meshMs": 12.389400000000023,
+          "cells": 0,
+          "rays": 0
+        },
+        {
+          "frame": 83,
+          "scanMs": 56.003200000000106,
+          "meshMs": 0.0,
+          "cells": 5099,
+          "rays": 197001
+        }
+      ]
+    }
+  ]
+}
