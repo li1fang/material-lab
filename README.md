@@ -4,6 +4,8 @@
 
 从门口看同一栋小屋下两场雪。第一场雪落在完整的屋板上。停雪，敲开右半边屋板；再下雪，门里的地面从破口下方开始变白，旁边仍有屋顶的地方保持干燥。短片左右两边只改了前墙窗洞的位置，末尾放大了门内同一片地面。
 
+[浏览器试玩原窗小屋](https://li1fang.github.io/material-lab/snow-house/) · [重放 87 球和两场雪](https://li1fang.github.io/material-lab/snow-house/?mode=replay)
+
 [![同机位实拍：停雪敲开屋板，第二场雪落进屋内](SnowHouse/media/snow-house.jpg)](https://raw.githubusercontent.com/li1fang/material-lab/main/SnowHouse/media/snow-house.mp4)
 
 [看同机位短片（MP4）](https://raw.githubusercontent.com/li1fang/material-lab/main/SnowHouse/media/snow-house.mp4) · [从公开包与源码运行](SnowHouse/README.md) · [原墙与改墙 CAD](SnowHouse/CAD) · [整帧耗时与验收数据](SnowHouse/evidence)
