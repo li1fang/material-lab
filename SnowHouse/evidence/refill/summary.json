@@ -1,0 +1,165 @@
+{
+  "candidateSource": "0767c99baa843a957b2b67d2821b7debfcf156ac",
+  "baseSource": "9e4543a904ecde1ea3bdde27e39f11284d5b143a",
+  "assemblySha256": "c8138f2bb7b1b71a827d88cf690434d639168e4185fe3c52ade1cc784c60981c",
+  "visibleGroundAndRoof": {
+    "original": {
+      "equalRoofPatchesByStage": [
+        146652,
+        146652,
+        185843
+      ],
+      "skySamplesCompared": 70760,
+      "maxDepthErrorMm": 0.0,
+      "exposedAndFilled": 22,
+      "nextDoorMm": 0.0
+    },
+    "shifted": {
+      "equalRoofPatchesByStage": [
+        146652,
+        146652,
+        193278
+      ],
+      "skySamplesCompared": 70760,
+      "maxDepthErrorMm": 0.0,
+      "exposedAndFilled": 23,
+      "nextDoorMm": 0.0
+    }
+  },
+  "performance": {
+    "original": {
+      "A": {
+        "frames": 288,
+        "p95": 31.043400000001498,
+        "worst": 93.22300000000183,
+        "perRun": [
+          {
+            "p95": 35.5746000000039,
+            "worst": 93.22300000000183,
+            "open": 22,
+            "filled": 22,
+            "dryMm": 0.0,
+            "hits": 84
+          },
+          {
+            "p95": 33.10689999999994,
+            "worst": 83.57900000000029,
+            "open": 22,
+            "filled": 22,
+            "dryMm": 0.0,
+            "hits": 84
+          },
+          {
+            "p95": 30.127900000000096,
+            "worst": 75.68539999999935,
+            "open": 22,
+            "filled": 22,
+            "dryMm": 0.0,
+            "hits": 84
+          }
+        ]
+      },
+      "F": {
+        "frames": 288,
+        "p95": 30.29589999999871,
+        "worst": 101.59399999999863,
+        "perRun": [
+          {
+            "p95": 36.50189999999753,
+            "worst": 101.59399999999863,
+            "open": 24,
+            "filled": 24,
+            "dryMm": 0.0,
+            "hits": 84
+          },
+          {
+            "p95": 30.149100000002704,
+            "worst": 73.29809999999881,
+            "open": 14,
+            "filled": 14,
+            "dryMm": 0.0,
+            "hits": 84
+          },
+          {
+            "p95": 30.29589999999871,
+            "worst": 70.6938000000008,
+            "open": 22,
+            "filled": 22,
+            "dryMm": 0.0,
+            "hits": 84
+          }
+        ]
+      }
+    },
+    "shifted": {
+      "A": {
+        "frames": 288,
+        "p95": 36.10839999999982,
+        "worst": 118.24590000000157,
+        "perRun": [
+          {
+            "p95": 32.10980000000063,
+            "worst": 105.4940000000002,
+            "open": 20,
+            "filled": 20,
+            "dryMm": 0.0,
+            "hits": 85
+          },
+          {
+            "p95": 32.7194999999989,
+            "worst": 100.8622999999993,
+            "open": 19,
+            "filled": 19,
+            "dryMm": 0.0,
+            "hits": 85
+          },
+          {
+            "p95": 46.38870000000139,
+            "worst": 118.24590000000157,
+            "open": 18,
+            "filled": 18,
+            "dryMm": 0.0,
+            "hits": 85
+          }
+        ]
+      },
+      "F": {
+        "frames": 288,
+        "p95": 30.481299999998157,
+        "worst": 102.23489999999913,
+        "perRun": [
+          {
+            "p95": 32.038299999999964,
+            "worst": 101.76969999999841,
+            "open": 19,
+            "filled": 19,
+            "dryMm": 0.0,
+            "hits": 85
+          },
+          {
+            "p95": 31.955699999997478,
+            "worst": 102.23489999999913,
+            "open": 20,
+            "filled": 20,
+            "dryMm": 0.0,
+            "hits": 85
+          },
+          {
+            "p95": 30.481299999998157,
+            "worst": 82.6026000000013,
+            "open": 20,
+            "filled": 20,
+            "dryMm": 0.0,
+            "hits": 85
+          }
+        ]
+      }
+    }
+  },
+  "baseLabel": "A",
+  "candidateLabel": "F",
+  "device": "Windows x64, Unity 7000.0.0a20, RTX 3070 Ti Laptop, Direct3D 11, 1280 x 800",
+  "method": "Three fresh processes per version and CAD. P95 is nearest-rank over all 288 rendered refill intervals; max includes every sampled frame. Four phases, one fixed camera, 87 hit-interface inputs. Capture, accelerated snowfall and additional verification are outside the timing windows.",
+  "scanJobTiming": "For the pipelined candidate, job is main-thread wait. Worker execution also overlaps command preparation and result collection.",
+  "filmSha256": "0325a92359a64f5127de780373b40bea7c9a1e43ee49c619a4e1d5f7cdda0b60"
+}

@@ -1,0 +1,88 @@
+{
+  "rejectedRoofComparisons": [
+    {
+      "case": "same-world-original",
+      "error": "System.Exception: Different roof sample Fragment 40 face=22 new=0.021874852 ref=0.02249985"
+    },
+    {
+      "case": "same-world-shifted",
+      "error": "System.Exception: Different roof sample Fragment 40 face=22 new=0.04249983 ref=0.041874837"
+    },
+    {
+      "case": "pairedD-original",
+      "error": "System.Exception: Different roof sample Fragment 40 face=23 new=0.0037500004 ref=0.0031250003"
+    }
+  ],
+  "intermediateTimings": {
+    "B": {
+      "B1-original": {
+        "P95": 36.32080000000215,
+        "max": 94.02370000000104
+      },
+      "B2-original": {
+        "P95": 30.238000000000653,
+        "max": 67.3111999999989
+      },
+      "B1-shifted": {
+        "P95": 36.107099999995285,
+        "max": 88.20719999999937
+      },
+      "B2-shifted": {
+        "P95": 32.23579999999515,
+        "max": 63.4428999999983
+      }
+    },
+    "C": {
+      "C1-original": {
+        "P95": 24.311199999999644,
+        "max": 59.80080000000143
+      },
+      "C2-original": {
+        "P95": 40.24730000000076,
+        "max": 146.03579999999994
+      },
+      "C3-original": {
+        "P95": 30.15899999999938,
+        "max": 74.17509999999972
+      },
+      "C1-shifted": {
+        "P95": 27.36499999999964,
+        "max": 66.3500999999993
+      },
+      "C2-shifted": {
+        "P95": 42.390499999999776,
+        "max": 108.50599999999844
+      },
+      "C3-shifted": {
+        "P95": 25.408199999999326,
+        "max": 70.22279999999981
+      }
+    },
+    "E": {
+      "E1-original": {
+        "P95": 26.13640000000572,
+        "max": 61.19179999999602
+      },
+      "E2-original": {
+        "P95": 30.32989999999991,
+        "max": 63.69070000000043
+      },
+      "E3-original": {
+        "P95": 30.102100000000576,
+        "max": 81.03780000000071
+      },
+      "E1-shifted": {
+        "P95": 26.96990000000099,
+        "max": 81.8077000000006
+      },
+      "E2-shifted": {
+        "P95": 40.8935000000028,
+        "max": 158.74649999999946
+      },
+      "E3-shifted": {
+        "P95": 33.55450000000104,
+        "max": 101.85319999999365
+      }
+    }
+  }
+}

@@ -18,6 +18,7 @@ def main():
         parser.error("Choose a new directory.")
     output.parent.mkdir(parents=True, exist_ok=True)
     lock = json.loads((HERE/"evidence/run.json").read_text(encoding="utf-8"))
+    refill = json.loads((HERE/"evidence/refill/summary.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         work = Path(tmp)
         archive = work/"reference.zip"
@@ -37,7 +38,7 @@ def main():
         # Match the Windows checkout used for the verified player regardless of Git EOL settings.
         for recipe in (HERE/"CAD").glob("*.json"):
             (player/"CAD"/recipe.name).write_bytes(recipe.read_text(encoding="utf-8").replace("\n","\r\n").encode("utf-8"))
-        if digest(player/"Player/Managed/Assembly-CSharp.dll") != lock["assemblySha256"] or digest(player/"Player/weather") != lock["weatherSha256"]:
+        if digest(player/"Player/Managed/Assembly-CSharp.dll") != refill["assemblySha256"] or digest(player/"Player/weather") != lock["weatherSha256"]:
             raise ValueError("Snow-house assembly or weather bundle checksum mismatch")
         player.rename(output)
     print(output)
